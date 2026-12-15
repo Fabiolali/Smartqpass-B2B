@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="308" height="308" viewBox="0 0 308 308" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="QRcode">
+<path id="Vector" d="M250 4H284C295.046 4 304 12.9543 304 24V58" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M58 304H24C12.9543 304 4 295.046 4 284V250" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M304 250V284C304 295.046 295.046 304 284 304H250" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_4" d="M4 58V24C4 12.9543 12.9543 4 24 4H58" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</svg>
+

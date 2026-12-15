@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>核銷結果 Popup 預覽｜智序遊</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="scan.css">
+  <link rel="stylesheet" href="result-popup.css">
+  <link rel="stylesheet" href="toast.css">
+  <script type="module" src="popup-preview.js"></script>
+  <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="buttons.css"></head>
+<body class="dashboard-body">
+  <main class="scan-content">
+    <h1>核銷結果 Popup 預覽</h1>
+    <div class="test-actions" aria-label="預覽狀態">
+      <button class="test-button" data-result="NOT_CALLED">(測試)尚未叫號</button>
+      <button class="test-button" data-result="ALREADY_REDEEMED">(測試)重複入場</button>
+      <button class="test-button" data-result="WRONG_BOOTH">(測試)非本攤位</button>
+    </div>
+    <div class="test-actions"><button class="test-button" id="preview-success">(測試)核銷成功</button><button class="test-button" id="preview-series">(測試)連續核銷</button></div>
+    <section class="camera-area" aria-label="結果預覽區"><p>點選上方狀態預覽 Popup</p></section>
+    <a href="scan.html">返回掃碼頁</a>
+  </main>
+</body>
+</html>
+

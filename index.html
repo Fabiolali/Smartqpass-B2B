@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>攤商登入｜智序遊 SmartQPass</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="buttons.css"></head>
+<body>
+  <main class="login-page">
+    <aside class="brand" aria-label="智序遊 SmartQPass，智慧排隊，從容逛展，省去現場等待，自由探索展場精彩">
+      <img class="brand-art" src="assets/Brand-banner%20(3).jpeg" alt="">
+      <div class="brand-logo"><img src="assets/logo.svg" width="34" height="34" alt=""><span>智序遊</span></div>
+    </aside>
+    <section class="login-panel" aria-labelledby="login-title">
+      <h1 id="login-title">登入</h1>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="account">帳號</label>
+          <input id="account" name="account" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="account-error">
+          <p class="field-error" id="account-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="password">密碼</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-error">
+            <button class="eye-button" id="toggle-password" type="button" aria-label="顯示密碼" aria-pressed="false" disabled><img data-eye="closed" src="assets/eye-closed.svg" width="28" height="28" alt=""><img data-eye="open" src="assets/eye-open.svg" width="28" height="28" alt="" hidden></button>
+          </div>
+          <p class="field-error" id="password-error" hidden></p>
+        </div>
+        <div class="form-options">
+          <label class="remember"><input id="remember" type="checkbox"><span>記住帳號</span></label>
+          <button class="text-button" id="forgot-password" type="button">忘記密碼？</button>
+        </div>
+        <button class="submit-button" id="submit" type="submit">登入</button>
+        <div class="info" id="support-info" tabindex="-1"><img src="assets/info.svg" width="20" height="20" alt=""><p>帳號由智序遊平台方建立發放。若忘記密碼，請聯絡平台客服，由客服協助重設</p></div>
+        <p id="form-message" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
+

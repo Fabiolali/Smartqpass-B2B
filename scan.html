@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>掃碼核銷｜智序遊 SmartQPass</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="scan.css">
+  <link rel="stylesheet" href="result-popup.css">
+  <link rel="stylesheet" href="toast.css">
+  <script type="module" src="scan.js"></script>
+  <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="buttons.css"></head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <nav class="sidebar" aria-label="主要導覽">
+      <div class="nav-top">
+        <div class="merchant-logo" aria-label="攤商品牌">LOGO</div>
+        <a class="nav-item" href="dashboard.html"><img src="assets/home-outline.svg" width="32" height="32" alt=""><span>首頁</span></a>
+        <a class="nav-item active" href="scan.html" aria-current="page"><img src="assets/nav-scan-active.svg" width="32" height="32" alt=""><span>掃碼</span></a>
+        <a class="nav-item" href="settings.html"><img src="assets/settings.svg" width="32" height="32" alt=""><span>設定</span></a>
+      </div>
+      <button class="nav-item" id="logout"><img src="assets/sign-out.svg" width="32" height="32" alt=""><span>登出</span></button>
+    </nav>
+    <main class="scan-content">
+      <h1>掃碼核銷</h1>
+      <div class="test-actions" id="test-actions" aria-label="測試核銷狀態" hidden>
+        <button class="test-button" data-test-result="SUCCESS" type="button">(測試)核銷成功</button>
+        <button class="test-button" data-test-result="NOT_CALLED" type="button">(測試)尚未叫號</button>
+        <button class="test-button" data-test-result="ALREADY_REDEEMED" type="button">(測試)重複入場</button>
+        <button class="test-button" data-test-result="WRONG_BOOTH" type="button">(測試)非本攤位</button>
+      </div>
+      <section class="camera-area" aria-label="掃碼相機預覽">
+        <video id="camera-preview" autoplay muted playsinline hidden aria-label="即時相機預覽"></video>
+        <div class="scanner-guide" id="scanner-guide" hidden><p>將消費者手機上的核銷QR Code 對準框內會自動辨識</p><img src="assets/scan-frame.svg" alt="掃碼對準框"></div>
+        <div class="camera-prompt" id="camera-prompt">
+          <h2 id="camera-title">啟用相機以開始掃碼</h2>
+          <p id="camera-message" role="status">請允許瀏覽器使用相機，以顯示即時預覽</p>
+          <button class="submit-button" id="enable-camera" type="button">啟用相機</button>
+        </div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+

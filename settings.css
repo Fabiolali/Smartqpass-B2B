@@ -1,0 +1,10 @@
+.settings-content{position:relative;flex:1;min-width:0;padding:32px;display:flex;flex-direction:column;gap:20px;min-height:100svh}.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}.settings-heading h1{font-size:36px;text-align:left}.publish-button{width:120px;flex-shrink:0}.publish-button:disabled{background:#c4c4c4;border-color:#c4c4c4;color:#fff;opacity:1;cursor:default}#settings-form{max-width:none;width:100%;gap:16px}#settings-form .field{width:100%;max-width:508px}.required{color:#d64646}.settings-content .toast-stack{position:fixed;left:84px;right:0;bottom:60px}.success-toast.publish-toast{background:#797d7c;color:#fff;box-shadow:0 2px 12px #0003}.settings-content #settings-message{color:#bd3030;font-size:14px}.settings-content .field input:disabled{background:#f8f8f8}@media(max-width:800px){.settings-content{padding:20px}.settings-heading h1{font-size:30px}.settings-content .toast-stack{left:84px}}
+dialog.compact-confirm{max-width:340px}
+.qr-tools{border-top:1px solid var(--outline);padding-top:20px;margin-top:4px;display:flex;flex-direction:column;gap:12px}.qr-tools h3{font-size:16px;margin:0}.qr-tools p{font-size:14px;color:#64748b;margin:0;line-height:1.6}.qr-actions{display:flex;gap:12px}.qr-actions button{min-height:44px;padding:10px 20px;background:#fff;color:var(--primary);border:1.5px solid var(--primary);border-radius:8px;font-size:16px;font-weight:700}.qr-actions button:first-child{background:var(--primary);color:white}@media(max-width:600px){.qr-actions button{flex:1;padding:10px 12px}}
+
+.qr-tools h3{font-size:20px;line-height:24px;font-weight:700}.qr-tools p{font-size:16px;color:var(--primary)}@media(max-width:600px){.qr-tools h3{font-size:18px;line-height:1.2}}
+
+.qr-tools p{color:#575757}
+
+.profile-fields{display:flex;flex-direction:column;gap:20px;width:100%}#settings-form .qr-tools{border-top:1px solid var(--outline);margin-top:0;gap:16px;padding:24px}.qr-tools p{color:#000000}@media(max-width:600px){#settings-form .qr-tools{padding:16px}.profile-fields{gap:20px}}
+

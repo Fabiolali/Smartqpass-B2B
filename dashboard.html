@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>攤商首頁｜智序遊 SmartQPass</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+  <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="buttons.css"></head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <nav class="sidebar" aria-label="主要導覽">
+      <div class="nav-top">
+        <div class="merchant-logo" aria-label="攤商品牌">LOGO</div>
+        <a class="nav-item active" href="dashboard.html" aria-current="page"><img src="assets/home.svg" width="32" height="32" alt=""><span>首頁</span></a>
+        <a class="nav-item" href="scan.html"><img src="assets/nav-scan.svg" width="32" height="32" alt=""><span>掃碼</span></a>
+        <a class="nav-item" href="settings.html"><img src="assets/settings.svg" width="32" height="32" alt=""><span>設定</span></a>
+      </div>
+      <button class="nav-item" id="logout"><img src="assets/sign-out.svg" width="32" height="32" alt=""><span>登出</span></button>
+    </nav>
+    <main class="dashboard-content">
+      <header class="dashboard-heading">
+        <h1 id="merchant-name">ASES</h1>
+        <div class="booth-row"><p id="booth">A-13攤位</p><span class="queue-status" id="queue-status"><img src="assets/status-dot.svg" width="14" height="14" alt=""><span>開放取號</span></span></div>
+      </header>
+      <div class="dashboard-grid">
+        <div class="queue-column">
+          <section class="current-card" aria-labelledby="current-title"><h2 id="current-title">目前叫號</h2><p class="current-number" id="current-number" aria-live="polite">0030</p><p>此號碼及之前的持券者可排隊入場</p></section>
+          <section class="dashboard-card call-card"><h2>叫號操作</h2><div class="call-buttons"><button data-increment="1"><strong>+1</strong><span>叫下一號</span></button><button data-increment="5"><strong>+5</strong><span>批次叫號</span></button><button data-increment="10"><strong>+10</strong><span>批次叫號</span></button></div><p class="secondary">批次叫號最多推進至最後一張已發整理券</p></section>
+          <section class="dashboard-card stats-card"><h2>攤位數據</h2><div class="stats"><div><p>領號人數</p><strong id="issued-count">56</strong></div><div><p>核銷進場人數</p><strong id="redeemed-count">27</strong></div></div></section>
+        </div>
+        <div class="settings-column">
+          <section class="dashboard-card checkin-card"><div><h2>入場核銷</h2><p>掃描參觀者手機上的整理券 QR Code</p></div><a class="submit-button scan-button" href="scan.html"><img src="assets/scan.svg" width="28" height="28" alt="">掃碼核銷</a></section>
+          <section class="dashboard-card queue-settings" id="queue-settings"><h2>取號設定</h2><div class="ticketing-controls"><div class="setting-row"><div><h3 id="open-label">開放取號</h3><p>參觀者可以領取整理券</p></div><button class="switch" id="open-switch" role="switch" aria-checked="true" aria-labelledby="open-label"></button></div><img class="setting-divider" src="assets/divider.svg" alt=""><div class="setting-row"><div><h3 id="repeat-label">核銷後可再取號</h3><p>允許同一會員核銷後重新領券</p></div><button class="switch" id="repeat-switch" role="switch" aria-checked="false" aria-labelledby="repeat-label"></button></div></div></section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>
+

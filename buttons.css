@@ -1,0 +1,3 @@
+/* 共用按鈕文字粗細：Medium；叫號數字保留原有粗體。 */
+.submit-button,.test-button,.dialog-actions button,.qr-actions button,.toolbar button,.call-buttons span{font-weight:500!important}
+

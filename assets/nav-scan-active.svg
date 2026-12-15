@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Icon/Scan">
+<path id="Vector" d="M22 5H27V10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M10 27H5V22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M27 22V27H22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_4" d="M5 10V5H10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<g id="Vector_5">
+<use xlink:href="#stroke0_0_243" fill="white"/>
+<mask id="stroke1_0_243" fill="white">
+<use xlink:href="#stroke0_0_243"/>
+</mask>
+<path d="M12.5 10.5H19.5C20.6046 10.5 21.5 11.3954 21.5 12.5V19.5C21.5 20.6046 20.6046 21.5 19.5 21.5H12.5C11.3954 21.5 10.5 20.6046 10.5 19.5V12.5C10.5 11.3954 11.3954 10.5 12.5 10.5Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="white" mask="url(#stroke1_0_243)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_243" d="M19.5 10.5H12.5C11.3954 10.5 10.5 11.3954 10.5 12.5V19.5C10.5 20.6046 11.3954 21.5 12.5 21.5H19.5C20.6046 21.5 21.5 20.6046 21.5 19.5V12.5C21.5 11.3954 20.6046 10.5 19.5 10.5Z"/>
+</defs>
+</svg>
+
