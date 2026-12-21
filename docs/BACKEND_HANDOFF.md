@@ -84,7 +84,7 @@ API 確認結果後才呼叫 `presentCheckinResult(code)`：
 - `SUCCESS`：顯示核銷成功 Toast
 - `NOT_CALLED`、`ALREADY_REDEEMED`、`WRONG_BOOTH`：顯示共用結果 Popup
 
-這些是前端預留代碼，正式代碼待確認。是否可入場、票券歸屬、核銷一次性、核銷後再領資格都應由伺服器判定。Demo 測試按鈕不會核銷票券，關閉 demoMode 時不顯示。
+這些是前端預留代碼，正式代碼待確認。是否可入場、票券歸屬、核銷一次性、核銷後再領資格都應由伺服器判定。第二版已從掃碼頁移除四種狀態測試按鈕，保留結果元件與 presentCheckinResult(code) 供正式串接。
 
 ## 5. 看板與 QR Code 立牌
 
