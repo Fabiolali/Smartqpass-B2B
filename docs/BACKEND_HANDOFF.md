@@ -49,11 +49,11 @@ Demo 每次進入／重新載入首頁重置隊列為 0030 / 56 / 27，並清除
 ## 3. 設定首頁與攤商介紹（2026-12-19 更新）
 
 - `settings.html` 為入口頁，包含 QR 工具與三個設定入口。`merchant.html`、`account.html`、`advertising.html` 均已實作。
-- 攤商介紹欄位順序：攤商名稱、攤位號碼、位置說明、攤商介紹、現場體驗亮點、標籤。`boothNumber` 為管理端指定的資料，以 disabled 輸入框顯示，不列入可編輯欄位或 dirty 判定；既有輸入框尺寸維持原規格。首頁進入與返回時讀取同一份 profile 更新副標題。展示模式缺少攤位號碼時使用 A-13；正式模式由後端提供並驗證管理權限。
+- 攤商介紹欄位順序：攤商名稱、攤位號碼、位置說明、攤商介紹、現場體驗亮點、標籤。`boothNumber` 為管理端指定的資料，以 disabled 輸入框顯示，不列入可編輯欄位或 dirty 判定；既有輸入框尺寸維持原規格。首頁進入與返回時讀取同一份 profile 更新副標題。展示模式缺少攤位號碼或為純數字舊假資料時使用 A-13；正式模式由後端提供並驗證管理權限。
 - GET profileUrl：保留 `{ merchantName, boothNumber }`，擴充 `introduction`、`experience`、`tags`、`location`、`defaultLocation`、`availableTags`、`category`。
 - `availableTags` 為主辦方提供的字串陣列，`tags` 為選中的名稱陣列；展示模式預設 18 個科技展標籤，可全選，不限制選取數量。正式模式缺少標籤時不自動補展示標籤。
 - `defaultLocation` 由平台提供，首次沒有自訂 `location` 時使用此值；可修改位置說明或恢復預設。修改文字不會變更實際平面圖座標。
-- PUT profileUrl：傳回完整 profile（舊資料會保留，包括 boothNumber），後端應僅接受可編輯欄位 `merchantName`、`introduction`、`experience`、`tags`、`location`。`boothNumber`、`availableTags`、`defaultLocation`、`category` 由後端管理，不應信任客戶端更新；保存後回傳完整 profile。
+- PUT profileUrl：前端送出完整 profile（舊資料會保留，包括 boothNumber），後端應僅接受可編輯欄位 `merchantName`、`introduction`、`experience`、`tags`、`location`。`boothNumber`、`availableTags`、`defaultLocation`、`category` 由後端管理，不應信任客戶端更新；保存後回傳完整 profile。
 - 攤商名稱必填，發布時 trim；介紹最多 126 字、體驗亮點最多 63 字，以 Unicode grapheme 計數，超出文字標紅並停用發布，不截斷貼上內容。兩欄皆為自動增減高度的多行文字框，字數計數獨立顯示於框內的內文下方。
 - 比對可編輯欄位判定 dirty；標籤順序不影響 dirty。無變更或輸入不合法時停用發布，成功後更新 baseline 並顯示共用 Toast，失敗保留草稿。
 - 表單與參觀者預覽即時同步；右側可獨立捲動、底部導覽固定。預覽按鈕為靜態示意，未接公開訪客頁或地圖功能；實際平面圖素材尚未提供。
@@ -63,7 +63,7 @@ Demo 每次進入／重新載入首頁重置隊列為 0030 / 56 / 27，並清除
 
 ### 帳號資訊與密碼修改（2026-12-19）
 
-- `account.html`：兩張卡片（唯讀帳號、修改密碼），表單最大寬度 508px，欄位間距 20px，卡片內距 24px／手機 16px。標題沿用全站 32px，返回箭頭 36px、與標題間距 8px。
+- `account.html`：兩張卡片（唯讀帳號、修改密碼），表單最大寬度 508px，欄位間距 20px，卡片內距 24px／手機 16px。標題桌機 32px、手機 28px，返回箭頭 36px、與標題間距 8px。
 - GET `accountUrl`：以 Cookie Session 取得目前帳號，回傳 `{ account: string }`。不允許在此頁修改登入帳號。
 - POST `passwordUrl`：JSON `{ currentPassword, newPassword }`，附 Cookie；成功接受任意 2xx（含 204），不讀取或保存回傳的密碼資料。再次輸入欄位只做前端一致性驗證，不傳至 API。
 - 三欄必填、新密碼至少 8 個 Unicode code points、再次輸入必須完全一致。密碼不 trim，空白保留，不附加截圖以外的複雜度規則。後端仍須獨立驗證。
@@ -91,7 +91,7 @@ API 確認結果後才呼叫 `presentCheckinResult(code)`：
 設定頁另開 `qr.html?mode=display` 或 `mode=print`，URL query 攜帶公開名稱、攤位編號、開啟時號碼快照。此頁不要求攤商登入，方便另一台平板展示；目前沒有私密憑證。未發布表單內容不傳入。
 
 - 看板固定 1440×900 設計座標，依視窗等比例縮放；全螢幕只隱藏工具列，兩側白底
-- 複製連結會複製目前網址，成功後顯示 dark Toast
+- 「連結」按鈕複製目前網址並移除 from query，成功後顯示「已複製連結」dark Toast；失敗目前未顯示提示
 - 看板 **不會即時同步**；需新增公開唯讀展示 API（以可分享的攤位識別碼讀取），並選擇輪詢 / SSE / WebSocket
 - QR 目前固定編碼 `SMARTQPASS-DEMO-TICKET-ENTRY`，不是正式取號網址。請由後端供應真實訪客入口，再交由產生器編碼
 - 立牌以 HTML/CSS 預覽及 `@media print` A4 輸出，PNG 另由 Canvas 產生（1240×1754）；調版時需同步兩種 renderer
@@ -105,7 +105,7 @@ API 確認結果後才呼叫 `presentCheckinResult(code)`：
 - Demo 已發布的 Blob 存於 IndexedDB `smartqpass-demo`／`advertisements`／`current`，重新整理可保留，僅限同瀏覽器、同來源；清除網站資料會移除。物件 URL 僅供畫面預覽，不寫入儲存。
 - 正式設定 `advertisementUrl`：GET 回傳 `{ imageUrl, fileName }`，沒有圖片回 204；PUT 以 multipart/form-data 的 `image` 欄位上傳；DELETE 移除已發布圖片。PUT／DELETE 接受 204 或 JSON 成功回應，使用 Cookie Session。後端應驗證權限、檔案格式與大小，提供可讀取的圖片 URL。
 - 右側首頁為靜態示意，只有廣告圖片與已發布攤商資料同步，未接正式參觀者服務。共用手機預覽外觀位於 `visitor-preview.css`。
-- `node scripts/check-advertising.cjs` 驗證檔案邊界、API 上傳／刪除與失敗處理。瀏覽器已驗證上傳、發布與重新整理保存、移除與離頁確認；手機尺寸模擬未套用成功，仍需實機驗收。
+- `node scripts/check-advertising.cjs` 驗證檔案邊界、API 上傳／刪除與失敗處理。先前瀏覽器操作曾驗證上傳、發布與重新整理保存、移除與離頁確認；完整手機直橫向與實機仍需驗收，本次文件核對未重跑瀏覽器。
 
 ## 6. 本地儲存與元件
 
@@ -131,9 +131,14 @@ Toast 以 `createSuccessToasts(container, { message, iconSrc, theme: 'light' | '
 6. 兩台裝置測試看板即時更新；測試正確取號網址、長攤商名稱
 7. PNG 下載、A4 列印／PDF、手機整張立牌、看板全螢幕與退出
 
-交付檢查只保證語法、靜態資源存在及 QR 產生器基本運作；未完成上述正式 API 與實機驗收。本版仍保留使用者要求取消的 focus 外圈，鍵盤焦點可見性待後續無障礙驗收時一併確認。
+交付檢查涵蓋語法、靜態資源、QR 產生器基本運作，以及攤商／帳號／廣告驗證與 API adapter 模擬測試；未完成上述正式 API 與完整實機驗收。本版依先前設計要求取消 focus 外圈，鍵盤焦點可見性待後續無障礙驗收時一併確認。
 
 
 ## 消費者端前端整合責任（補充）
 
 設定頁中的參觀者／消費者模擬畫面目前只是後台內的靜態預覽，並非正式消費者端前端。正式整合時，需與消費者端前端串接或共用對應元件，讓攤商介紹、標籤、位置說明、攤位號碼及已發布 Banner 呈現在實際消費者頁面。預覽中的取號、地圖定位、收藏與底部導覽等操作，也須由消費者端前端實作並串接相應服務；僅接上後台 API 不代表這些功能已完成。後端負責資料保存、權限與發布資料供應，後台及消費者端前端共同確認欄位、呈現與更新方式。
+
+
+## 第二版完整修改與串接差異核對
+
+請一併閱讀 [12/16 起修改彙整](2026-12-16起修改彙整_後端交接.md) 第 13～14 節：包含消費者預覽逐欄資料對照、前後端責任、正式 Session 與 QR 快照缺口、廣告發布回傳資料未回填，以及本次核對依據。這些是現有程式限制／待整合事項，不代表已完成的正式功能。
