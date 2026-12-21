@@ -15,4 +15,3 @@
 .switch{position:relative;background:#c4c4c4;transition:background-color 200ms ease}.switch::before{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform 200ms ease}.switch[aria-checked=true]{background:var(--primary)}.switch[aria-checked=true]::before{transform:translateX(20px)}@media(prefers-reduced-motion:reduce){.switch,.switch::before{transition:none}}
 
 @media(min-width:601px){.call-buttons button{height:82px;min-height:82px;padding:14px 8px;gap:4px}.call-buttons strong{line-height:29px}.call-buttons span{line-height:21px}}
-

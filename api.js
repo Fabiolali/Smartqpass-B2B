@@ -1,5 +1,5 @@
 // 後端接手：設定正式端點並關閉 demoMode。展示模式不傳送帳密。
-export const API_CONFIG = { demoMode: true, loginUrl: null, dashboardUrl: null, profileUrl: null };
+export const API_CONFIG = { demoMode: true, loginUrl: null, dashboardUrl: null, profileUrl: null, accountUrl: null, passwordUrl: null, advertisementUrl: null };
 
 export async function login({ account, password }, { signal } = {}) {
   if (API_CONFIG.demoMode) return { demo: true };
@@ -18,6 +18,7 @@ export async function login({ account, password }, { signal } = {}) {
 }
 
 const demoKey = 'smartqpass.demo.queue';
+const demoBoothNumber = value => !value || /^\d+$/.test(String(value).trim()) ? 'A-13' : value;
 const initialQueue = { merchantName: 'ASES', booth: 'A-13攤位', currentNumber: 30, issuedCount: 56, redeemedCount: 27, isOpen: true, allowRepeat: false };
 async function dashboardRequest(action, payload = {}) {
   if (API_CONFIG.demoMode) {
@@ -32,7 +33,7 @@ async function dashboardRequest(action, payload = {}) {
       const profile = JSON.parse(localStorage.getItem('smartqpass.demo.profile'));
       if (profile) {
         state.merchantName = profile.merchantName;
-        state.booth = `${profile.boothNumber}攤位`;
+        state.booth = `${demoBoothNumber(profile.boothNumber)}攤位`;
       }
     } catch {}
     sessionStorage.setItem(demoKey, JSON.stringify(state));
@@ -54,7 +55,9 @@ export const updateQueueSettings = (settings) => dashboardRequest('settings', se
 
 export async function getMerchantProfile() {
   if (API_CONFIG.demoMode) {
-    try { return JSON.parse(localStorage.getItem('smartqpass.demo.profile')) || { merchantName: 'ASES', boothNumber: '' }; } catch { return { merchantName: 'ASES', boothNumber: '' }; }
+    let profile;
+    try { profile = JSON.parse(localStorage.getItem('smartqpass.demo.profile')); } catch {}
+    return { merchantName: 'ASES', ...profile, boothNumber: demoBoothNumber(profile?.boothNumber) };
   }
   return profileRequest('GET');
 }
@@ -75,3 +78,50 @@ async function profileRequest(method, profile) {
   return response.json();
 }
 
+export async function getAccountInfo() {
+  if (API_CONFIG.demoMode) return { account: sessionStorage.getItem('smartqpass.merchant.loginAccount') || 'acer' };
+  if (!API_CONFIG.accountUrl) throw new Error('帳號資訊 API 尚未設定。');
+  const response = await fetch(API_CONFIG.accountUrl, { credentials: 'include', signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error(response.status === 401 ? '登入已逾時，請重新登入。' : '無法讀取帳號資訊，請稍後重試。');
+  const result = await response.json();
+  if (typeof result.account !== 'string' || !result.account) throw new Error('帳號資訊格式不正確，請聯絡平台客服。');
+  return { account: result.account };
+}
+export async function changeAccountPassword({ currentPassword, newPassword }) {
+  // 展示模式只模擬回應；密碼不寫入儲存、不做前端持久化。
+  if (API_CONFIG.demoMode) return { demo: true };
+  if (!API_CONFIG.passwordUrl) throw new Error('密碼修改 API 尚未設定。');
+  const response = await fetch(API_CONFIG.passwordUrl, {
+    method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ currentPassword, newPassword }), signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) {
+    let code; try { code = (await response.json()).code; } catch {}
+    if (code === 'INVALID_CURRENT_PASSWORD') {
+      const error = new Error('舊密碼不正確，請重新輸入'); error.field = 'currentPassword'; throw error;
+    }
+    if (response.status === 401) throw new Error('登入已逾時，請重新登入。');
+    if (response.status === 429) throw new Error('嘗試次數過多，請稍後再試。');
+    throw new Error('密碼修改失敗，請稍後重試。');
+  }
+  return { demo: false };
+}
+
+export async function getAdvertisement() {
+  if (API_CONFIG.demoMode) return (await import('./media-store.js')).readDemoAdvertisement();
+  if (!API_CONFIG.advertisementUrl) throw new Error('廣告看板 API 尚未設定');
+  const response = await fetch(API_CONFIG.advertisementUrl, { credentials: 'include', signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error('無法讀取廣告看板，請稍後重試');
+  return response.status === 204 ? null : response.json();
+}
+export async function publishAdvertisement(record) {
+  if (API_CONFIG.demoMode) return (await import('./media-store.js')).saveDemoAdvertisement(record);
+  if (!API_CONFIG.advertisementUrl) throw new Error('廣告看板 API 尚未設定');
+  const body = record ? new FormData() : undefined;
+  if (record) body.append('image', record.blob, record.fileName);
+  const response = await fetch(API_CONFIG.advertisementUrl, {
+    method: record ? 'PUT' : 'DELETE', credentials: 'include', body, signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) throw new Error('廣告發布失敗，請稍後重試');
+  return response.status === 204 ? record : response.json();
+}

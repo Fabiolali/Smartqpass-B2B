@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>廣告看板｜智序遊 SmartQPass</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="toast.css"><link rel="stylesheet" href="settings.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="visitor-preview.css"><link rel="stylesheet" href="media-settings.css"><link rel="stylesheet" href="buttons.css"><link rel="stylesheet" href="page-titles.css">
+  <script type="module" src="media-settings.js"></script>
+<link rel="stylesheet" href="feedback.css"></head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <nav class="sidebar" aria-label="主要導覽"><div class="nav-top">
+      <div class="merchant-logo" aria-label="攤商品牌">LOGO</div>
+      <a class="nav-item" href="dashboard.html"><img src="assets/home-outline.svg" width="32" height="32" alt=""><span>首頁</span></a>
+      <a class="nav-item" href="scan.html"><img src="assets/nav-scan.svg" width="32" height="32" alt=""><span>掃碼</span></a>
+      <a class="nav-item active" href="settings.html"><img src="assets/settings-active.svg" width="32" height="32" alt=""><span>設定</span></a>
+    </div></nav>
+    <main class="settings-content media-settings-content">
+      <header class="media-settings-heading"><div class="media-settings-title"><a id="back-settings" href="settings.html" aria-label="返回設定"><img src="assets/arrowleft.svg" width="36" height="36" alt=""></a><h1>廣告看板</h1></div><button id="publish-media" class="submit-button" type="button" disabled>發布更新</button></header>
+      <p id="media-settings-message" role="status" hidden></p>
+      <div class="media-settings-layout">
+        <section class="dashboard-card media-editor" aria-labelledby="media-editor-title"><h2 id="media-editor-title">廣告看板</h2>
+          <div class="media-image-slot" id="media-image-slot"><svg class="media-slot-border" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="0.75" y="0.75" rx="19.25" /></svg><p id="media-placeholder">點擊下方按鈕上傳圖片</p><img id="media-image" alt="廣告圖片預覽" hidden><button id="remove-media" type="button" aria-label="移除廣告圖片" hidden disabled><span aria-hidden="true"></span></button></div>
+          <input id="media-file" type="file" accept="image/jpeg,image/png,image/webp" hidden disabled>
+          <button id="upload-media" type="button" disabled>上傳圖片</button>
+        </section>
+        <section class="dashboard-card media-preview-card" aria-labelledby="preview-title"><h2 id="preview-title">參觀者畫面預覽</h2>
+          <div class="visitor-preview exhibition-preview">
+            <div class="exhibition-scroll" tabindex="0" role="region" aria-label="參觀者畫面，可在此區域捲動">
+              <header class="exhibition-header"><svg class="event-logo" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path fill="#002c62" d="m2 10 20-6 7 22-20 5Z"/><rect x="8" y="8" width="21" height="18" rx="3" fill="white" stroke="#002c62"/><circle cx="14" cy="17" r="1.5" fill="#002c62"/><circle cx="22" cy="17" r="1.5" fill="#002c62"/></svg><div><p>南港展覽館</p><strong>台北國際電腦展⌄</strong></div><span class="visitor-tickets"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z"/></svg>0張準備進場</span></header>
+              <div class="exhibition-body"><div class="visitor-search"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span>搜尋攤商編號、品牌或體驗主題...</span></div>
+                <section class="ai-radar"><div><h3>✦ AI 展覽雷達</h3><p>輸入興趣，立即推薦免久候攤位</p></div><span>立即詢問</span></section>
+                <div class="visitor-section-title"><h3>我的即時叫號</h3><span>查看全部</span></div>
+                <section class="visitor-card empty-tickets"><p>目前沒有進行中的整理券</p><span class="visitor-scan-action"><img src="assets/nav-scan.svg" width="14" height="14" alt="">掃碼取號</span></section>
+                <div class="visitor-section-title"><h3>熱門參展攤商</h3><span class="visitor-favorite">♥ 我的收藏</span></div>
+                <div class="visitor-media-slot"><span id="preview-media-placeholder">Banner 預覽</span><img id="preview-media-image" alt="參觀者畫面的廣告圖片" hidden></div>
+                <section class="visitor-card preview-merchant"><div class="preview-merchant-meta"><span id="preview-merchant-meta">A-13・南港展覽館1館 1F A區第 1 排・電腦與筆電</span><span class="visitor-favorite" aria-hidden="true">♥</span></div><h3 id="preview-merchant-name">ASES</h3><p id="preview-merchant-introduction">尚未填寫攤商介紹</p></section>
+              </div>
+            </div>
+            <nav class="visitor-nav" aria-label="參觀者預覽導覽"><span class="active"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m2 11 10-9 10 9v11h-7v-7H9v7H2Z"/></svg>首頁</span><span><img src="assets/nav-scan.svg" width="18" height="18" alt="">掃碼</span><span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z"/><path d="M12 7v3m0 4v3"/></svg>整理券</span><span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></svg>帳戶</span></nav>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

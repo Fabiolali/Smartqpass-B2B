@@ -3,4 +3,4 @@
 .success-toast{gap:6px;border-radius:12px;padding:8px 20px 8px 12px;box-shadow:0 8px 24px #0003}.success-toast img{width:28px;height:28px}.success-toast span{font-size:18px;font-weight:500;line-height:22px}.success-toast.toast-dark{background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}@media(max-width:600px){.success-toast{border-radius:999px}}
 
 .success-toast{padding-right:16px}
-
+.success-toast.publish-toast span,.success-toast.media-toast span{font-size:16px;font-weight:500}

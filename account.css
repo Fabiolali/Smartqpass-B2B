@@ -1,0 +1,27 @@
+.account-content{gap:20px}
+.account-heading{display:flex;align-items:center;gap:8px;min-height:48px}
+.account-heading h1{text-align:left;margin:0}
+.account-heading>a{display:flex;align-items:center;justify-content:center;flex:0 0 36px;height:44px}
+.account-heading img{display:block;width:36px;height:36px}
+.account-cards{display:flex;flex-direction:column;gap:20px}
+.account-content .account-card{padding:24px;gap:12px}
+.account-identity,#password-form{width:100%;max-width:508px}
+.account-content #login-account{background:#f0f0f0;color:#575757;opacity:1;-webkit-text-fill-color:#575757;cursor:default}
+.account-content #account-help{font-size:14px;line-height:21px;color:#828282;font-weight:500;margin:0}
+#password-form,#password-fields{display:flex;flex-direction:column;gap:20px;min-width:0;border:0;padding:0;margin:0}
+#password-fields{width:100%}
+.account-content .field{gap:8px}
+.account-content .field label{font-size:16px;line-height:24px;font-weight:500}
+.account-content .field input{height:48px}
+.account-content .eye-button{top:2px;right:4px}
+.account-content .eye-button img{display:block;flex-shrink:0}
+#change-password{align-self:flex-start;min-width:120px;height:48px;padding:10px 20px;font-weight:500}
+#change-password:disabled{opacity:1;background:#c4c4c4;border-color:#c4c4c4;cursor:default}
+.account-content .field-error{font-size:14px;line-height:21px;color:#f16d72}
+#account-message{font-size:14px;line-height:21px;color:#f16d72}
+#account-message[data-kind="info"]{color:#575757}
+.account-content .toast-stack{position:fixed;left:84px;right:0;bottom:60px}
+.success-toast.account-toast{background:#797d7c;color:#fff;box-shadow:0 2px 12px #0003}
+@media(max-width:600px){.account-content .account-card{padding:16px}.account-cards{gap:16px}.account-content .field input{height:48px}.account-content .toast-stack{left:0;bottom:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom,0px) + 24px)}}
+
+.account-content .field input[aria-invalid="true"]{border-color:#f16d72}

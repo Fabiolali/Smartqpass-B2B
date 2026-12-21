@@ -1,3 +1,27 @@
 /* 共用按鈕文字粗細：Medium；叫號數字保留原有粗體。 */
 .submit-button,.test-button,.dialog-actions button,.qr-actions button,.toolbar button,.call-buttons span{font-weight:500!important}
-
+/* 設定與子頁、QR 工具的文字操作按鈕；排除登出、標籤與純圖示控制。 */
+.settings-content .qr-actions button,
+.settings-content #publish,
+.settings-content #publish-media,
+.settings-content #reset-location,
+.settings-content #change-password,
+.settings-content #upload-media,
+.toolbar button{padding-left:20px;padding-right:20px;width:auto;min-width:108px}
+@media(max-width:600px){
+  .account-content .field input{height:44px}
+  .account-content .eye-button{top:0}
+  .settings-content .qr-actions button,
+  .settings-content #publish,
+  .settings-content #publish-media,
+  .settings-content #reset-location,
+  .settings-content #change-password,
+  .settings-content #upload-media,
+  .settings-content .settings-logout,
+  body:has(.settings-content) .dialog-actions button,
+  .toolbar #return-settings,
+  .toolbar #copy,
+  .toolbar #fullscreen,
+  .toolbar #download,
+  .toolbar #print{height:44px;min-height:44px}
+}

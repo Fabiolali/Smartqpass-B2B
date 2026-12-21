@@ -53,7 +53,7 @@ $('#repeat-switch').addEventListener('click', () => {
 });
 document.querySelectorAll('[data-coming]').forEach(button => button.addEventListener('click', () => confirmAction(button.dataset.coming, '此頁面尚待提供設計，後續將接上完整操作流程。', '知道了', false)));
 bindLogout();
-try { state = await getDashboard(); render(); }
+try { state = await getDashboard(); render(); await refreshPublishedProfile(); }
 catch (error) { console.error(error); document.querySelectorAll('[data-increment], .switch').forEach(button => { button.disabled = true; }); }
 async function refreshPublishedProfile() {
   if (!state) return;
@@ -66,4 +66,3 @@ async function refreshPublishedProfile() {
 }
 window.addEventListener('pageshow', event => { if (event.persisted) refreshPublishedProfile(); });
 window.addEventListener('storage', event => { if (event.key === 'smartqpass.demo.profile') refreshPublishedProfile(); });
-

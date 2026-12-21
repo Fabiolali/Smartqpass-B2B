@@ -1,0 +1,28 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const moduleFrom = file => import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync(path.join(__dirname, '..', file), 'utf8')).toString('base64'));
+(async () => {
+  const { advertisementFileError, MAX_AD_IMAGE_BYTES } = await moduleFrom('media-image.js');
+  for (const type of ['image/jpeg', 'image/png', 'image/webp']) assert.equal(advertisementFileError({ type, size: 1024 }), '');
+  assert.match(advertisementFileError({ type: 'image/svg+xml', size: 1024 }), /JPG/);
+  assert.match(advertisementFileError({ type: 'image/png', size: 0 }), /空/);
+  assert.equal(advertisementFileError({ type: 'image/png', size: MAX_AD_IMAGE_BYTES }), '');
+  assert.match(advertisementFileError({ type: 'image/png', size: MAX_AD_IMAGE_BYTES + 1 }), /10MB/);
+  const api = await moduleFrom('api.js');
+  api.API_CONFIG.demoMode = false; api.API_CONFIG.advertisementUrl = 'https://example.test/advertisement';
+  const record = { blob: new Blob(['fixture'], { type: 'image/png' }), fileName: 'fixture.png' };
+  const calls = [];
+  global.fetch = async (url, options) => { calls.push(options); return { ok: true, status: 204 }; };
+  assert.equal(await api.getAdvertisement(), null);
+  assert.equal(await api.publishAdvertisement(record), record);
+  assert.equal(calls[1].method, 'PUT');
+  assert.equal(calls[1].credentials, 'include');
+  assert.equal(calls[1].body.get('image').name, 'fixture.png');
+  assert.equal(await calls[1].body.get('image').text(), 'fixture');
+  await api.publishAdvertisement(null);
+  assert.equal(calls[2].method, 'DELETE'); assert.equal(calls[2].body, undefined);
+  global.fetch = async () => ({ ok: false, status: 500 });
+  await assert.rejects(api.publishAdvertisement(record), /廣告發布失敗/);
+  console.log('Passed: image formats and size limits, multipart upload, deletion, empty state and publish failure');
+})().catch(error => { console.error(error); process.exit(1); });

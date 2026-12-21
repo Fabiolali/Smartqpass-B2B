@@ -1,0 +1,22 @@
+/* Shared upper-left page titles, including tablet and mobile layouts. */
+.dashboard-heading h1,
+.scan-content > h1,
+.settings-heading h1,
+.merchant-title h1,
+.account-heading h1,
+.media-settings-title h1,
+.toolbar #mode-title {
+  font-size:32px;
+  line-height:40px;
+}
+.toolbar #mode-title{font-size:28px}
+@media(max-width:600px){
+  .account-content,.media-settings-content{gap:16px}
+  .dashboard-heading h1,
+  .scan-content > h1,
+  .settings-heading h1,
+  .merchant-title h1,
+  .account-heading h1,
+  .media-settings-title h1,
+  .toolbar #mode-title{font-size:28px}
+}

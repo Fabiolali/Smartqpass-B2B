@@ -1,4 +1,4 @@
-# 後端交接說明｜V1
+# 後端交接說明｜V2
 
 此文件記錄現有程式行為與待串接處；以下 API 是前端目前假定的契約，路徑與資料格式可由雙方協議後修改 adapter，尚非已部署的後端服務。
 
@@ -7,7 +7,7 @@
 `api.js` 的 `API_CONFIG`：
 
 ```js
-{ demoMode: true, loginUrl: null, dashboardUrl: null, profileUrl: null }
+{ demoMode: true, loginUrl: null, dashboardUrl: null, profileUrl: null, accountUrl: null, passwordUrl: null, advertisementUrl: null }
 ```
 
 正式串接需設定 URL 並關閉 demoMode。所有現有 fetch 使用 `credentials: 'include'`，預期採 Cookie Session；若跨來源，需協調 CORS、Cookie SameSite/Secure、CSRF 與過期處理。
@@ -46,13 +46,32 @@
 
 Demo 每次進入／重新載入首頁重置隊列為 0030 / 56 / 27，並清除「今日不再提示」。已發布名稱與攤位仍從 localStorage 讀取。正式模式不執行此 reset。
 
-## 3. 公開資訊設定
+## 3. 設定首頁與攤商介紹（2026-12-19 更新）
 
-- GET profileUrl：回傳 `{ merchantName, boothNumber }`
-- PUT profileUrl：傳入、回傳 `{ merchantName, boothNumber }`
-- 兩欄必填；比對原值判定 dirty；發布時 trim；成功後更新 baseline 並顯示 Toast
-- 尚未發布而離開會確認；QR 工具另開分頁，採用最後已發布資料
-- Demo 存於 localStorage 的 `smartqpass.demo.profile`，只限同瀏覽器、同來源
+- `settings.html` 為入口頁，包含 QR 工具與三個設定入口。`merchant.html`、`account.html`、`advertising.html` 均已實作。
+- 攤商介紹欄位順序：攤商名稱、攤位號碼、位置說明、攤商介紹、現場體驗亮點、標籤。`boothNumber` 為管理端指定的資料，以 disabled 輸入框顯示，不列入可編輯欄位或 dirty 判定；既有輸入框尺寸維持原規格。首頁進入與返回時讀取同一份 profile 更新副標題。展示模式缺少攤位號碼時使用 A-13；正式模式由後端提供並驗證管理權限。
+- GET profileUrl：保留 `{ merchantName, boothNumber }`，擴充 `introduction`、`experience`、`tags`、`location`、`defaultLocation`、`availableTags`、`category`。
+- `availableTags` 為主辦方提供的字串陣列，`tags` 為選中的名稱陣列；展示模式預設 18 個科技展標籤，可全選，不限制選取數量。正式模式缺少標籤時不自動補展示標籤。
+- `defaultLocation` 由平台提供，首次沒有自訂 `location` 時使用此值；可修改位置說明或恢復預設。修改文字不會變更實際平面圖座標。
+- PUT profileUrl：傳回完整 profile（舊資料會保留，包括 boothNumber），後端應僅接受可編輯欄位 `merchantName`、`introduction`、`experience`、`tags`、`location`。`boothNumber`、`availableTags`、`defaultLocation`、`category` 由後端管理，不應信任客戶端更新；保存後回傳完整 profile。
+- 攤商名稱必填，發布時 trim；介紹最多 126 字、體驗亮點最多 63 字，以 Unicode grapheme 計數，超出文字標紅並停用發布，不截斷貼上內容。兩欄皆為自動增減高度的多行文字框，字數計數獨立顯示於框內的內文下方。
+- 比對可編輯欄位判定 dirty；標籤順序不影響 dirty。無變更或輸入不合法時停用發布，成功後更新 baseline 並顯示共用 Toast，失敗保留草稿。
+- 表單與參觀者預覽即時同步；右側可獨立捲動、底部導覽固定。預覽按鈕為靜態示意，未接公開訪客頁或地圖功能；實際平面圖素材尚未提供。
+- 尚未發布而經返回、側欄或登出離開會確認；瀏覽器重新整理使用原生離頁提醒。QR 工具另開分頁，採用最後已發布資料。
+- Demo 存於 localStorage 的 `smartqpass.demo.profile`，只限同瀏覽器、同來源。正式跨裝置發布需串接上述 API。
+- `node scripts/check-merchant.cjs` 驗證字數邊界、複合 emoji 計數、18 個標籤、平台預設與發布／重新讀取。
+
+### 帳號資訊與密碼修改（2026-12-19）
+
+- `account.html`：兩張卡片（唯讀帳號、修改密碼），表單最大寬度 508px，欄位間距 20px，卡片內距 24px／手機 16px。標題沿用全站 32px，返回箭頭 36px、與標題間距 8px。
+- GET `accountUrl`：以 Cookie Session 取得目前帳號，回傳 `{ account: string }`。不允許在此頁修改登入帳號。
+- POST `passwordUrl`：JSON `{ currentPassword, newPassword }`，附 Cookie；成功接受任意 2xx（含 204），不讀取或保存回傳的密碼資料。再次輸入欄位只做前端一致性驗證，不傳至 API。
+- 三欄必填、新密碼至少 8 個 Unicode code points、再次輸入必須完全一致。密碼不 trim，空白保留，不附加截圖以外的複雜度規則。後端仍須獨立驗證。
+- 錯誤回應 `{ code: 'INVALID_CURRENT_PASSWORD' }` 顯示舊密碼欄位錯誤；401 顯示登入逾時，429 顯示稍後重試，其他失敗顯示一般錯誤，保留欄位以便修正。
+- 成功後清空三欄、恢復隱藏密碼、停用確定修改按鈕並顯示 Toast。尚未送出即離頁時有共用確認，重新整理使用瀏覽器原生提醒。
+- Demo 只模擬成功並明確顯示「未變更實際登入密碼」。不比較或儲存任何舊／新密碼，也不影響展示登入。舊 Session 無帳號資訊時顯示範例 `acer`；新登入會以 sessionStorage `smartqpass.merchant.loginAccount` 保存帳號名稱供展示，登出時清除。
+- 以上前端不保存密碼、不將密碼寫入網址、localStorage、sessionStorage 或記錄。正式後端負責驗證舊密碼、採既有安全密碼雜湊庫、限制嘗試頻率、CSRF 防護，以及更新後的 Session 撤銷或輪替策略；目前未接實際身分系統。
+- `node scripts/check-account.cjs` 使用合成測試資料檢查驗證、無密碼持久化、POST payload、204 成功、舊密碼錯誤與流量限制。
 
 ## 4. 相機與核銷
 
@@ -80,6 +99,14 @@ API 確認結果後才呼叫 `presentCheckinResult(code)`：
 - 目前沒有「返回設定」按鈕；關閉分頁即可回原後台
 - browser print / fullscreen / clipboard / camera 均依瀏覽器能力與 HTTPS 條件運作
 
+### 廣告看板
+
+- `advertising.html`：上傳／移除草稿、同步參觀者預覽、發布成功提示與未發布離頁確認。支援 JPG、PNG、WebP，最多 10 MiB，讀取失敗保留原圖。編輯區與參觀者預覽皆以 cover 等比例滿版填滿、置中裁切，不修改原始圖片。
+- Demo 已發布的 Blob 存於 IndexedDB `smartqpass-demo`／`advertisements`／`current`，重新整理可保留，僅限同瀏覽器、同來源；清除網站資料會移除。物件 URL 僅供畫面預覽，不寫入儲存。
+- 正式設定 `advertisementUrl`：GET 回傳 `{ imageUrl, fileName }`，沒有圖片回 204；PUT 以 multipart/form-data 的 `image` 欄位上傳；DELETE 移除已發布圖片。PUT／DELETE 接受 204 或 JSON 成功回應，使用 Cookie Session。後端應驗證權限、檔案格式與大小，提供可讀取的圖片 URL。
+- 右側首頁為靜態示意，只有廣告圖片與已發布攤商資料同步，未接正式參觀者服務。共用手機預覽外觀位於 `visitor-preview.css`。
+- `node scripts/check-advertising.cjs` 驗證檔案邊界、API 上傳／刪除與失敗處理。瀏覽器已驗證上傳、發布與重新整理保存、移除與離頁確認；手機尺寸模擬未套用成功，仍需實機驗收。
+
 ## 6. 本地儲存與元件
 
 | key | 儲存位置 | 用途 |
@@ -105,4 +132,3 @@ Toast 以 `createSuccessToasts(container, { message, iconSrc, theme: 'light' | '
 7. PNG 下載、A4 列印／PDF、手機整張立牌、看板全螢幕與退出
 
 交付檢查只保證語法、靜態資源存在及 QR 產生器基本運作；未完成上述正式 API 與實機驗收。本版仍保留使用者要求取消的 focus 外圈，鍵盤焦點可見性待後續無障礙驗收時一併確認。
-

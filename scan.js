@@ -2,7 +2,6 @@ import { bindLogout, confirmAction } from './ui.js';
 import { createResultPopup, preloadResultIcons } from './result-popup.js';
 import { createSuccessToasts } from './toast.js';
 import { showCheckinResult } from './checkin-results.js';
-import { API_CONFIG } from './api.js';
 
 if (!sessionStorage.getItem('smartqpass.merchant.session')) window.location.replace('index.html');
 const video = document.querySelector('#camera-preview');
@@ -23,10 +22,6 @@ export function presentCheckinResult(code) {
   }
   return showCheckinResult(resultPopup, code);
 }
-document.querySelector('#test-actions').hidden = !API_CONFIG.demoMode;
-document.querySelectorAll('[data-test-result]').forEach(button => button.addEventListener('click', () => {
-  if (API_CONFIG.demoMode) presentCheckinResult(button.dataset.testResult);
-}));
 preloadResultIcons(['assets/camera-slash.svg']);
 let stream = null;
 let requesting = false;
@@ -135,4 +130,3 @@ async function autoStartCamera() {
 }
 window.addEventListener('pageshow', event => { if (event.persisted) autoStartCamera(); });
 autoStartCamera();
-

@@ -11,4 +11,3 @@ Licensed under the MIT license. Original copyright and license reference are ret
 QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 
 Project artwork, text and SVG assets are supplied or generated for this project; this notice does not grant a separate open-source license to those assets or the application.
-

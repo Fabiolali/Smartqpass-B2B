@@ -1,7 +1,8 @@
 import { createSuccessToasts } from './toast.js';
-const copyToast=createSuccessToasts(document.body,{message:'複製成功',iconSrc:'assets/Icon-checkcircle.svg',theme:'dark'});
+const copyToast=createSuccessToasts(document.body,{message:'已複製連結',iconSrc:'assets/Icon-checkcircle.svg',theme:'dark'});
 const params=new URLSearchParams(location.search);
 const posterMode=params.get('mode')==='print';
+const compactQR=window.matchMedia('(max-width:600px), (max-width:1000px) and (max-height:500px)');
 const merchant=params.get('name')||'ASES';
 const booth=params.get('booth')||'A-13';
 const number=String(Number(params.get('number'))||30).padStart(4,'0');
@@ -45,8 +46,16 @@ if(!posterMode){
 }
 // 手機立牌沿用桌面版尺寸，整張等比例縮放，避免內容被裁切。
 if(posterMode){
+ document.body.classList.add('poster-preview');
  const poster=document.getElementById('poster');const stage=document.createElement('div');stage.className='poster-stage';poster.before(stage);stage.append(poster);
- const fitPoster=()=>{if(window.innerWidth<=700){const scale=stage.clientWidth/595;poster.style.transform=`translateX(-50%) scale(${scale})`;stage.style.height=`${poster.offsetHeight*scale}px`}else{poster.style.transform='';stage.style.height=''}};
- new ResizeObserver(fitPoster).observe(poster);window.addEventListener('resize',fitPoster);fitPoster();
+ const fitPoster=()=>{
+  if(compactQR.matches){
+   stage.style.height='';
+   const scale=Math.max(.01,Math.min(stage.clientWidth/595,Math.max(0,stage.clientHeight-32)/poster.offsetHeight));
+   poster.style.transform=`translate(-50%,-50%) scale(${scale})`;
+  }else if(window.innerWidth<=700){
+   const scale=stage.clientWidth/595;poster.style.transform=`translateX(-50%) scale(${scale})`;stage.style.height=`${poster.offsetHeight*scale}px`;
+  }else{poster.style.transform='';stage.style.height=''}
+ };
+ const posterResize=new ResizeObserver(fitPoster);posterResize.observe(poster);posterResize.observe(stage);window.addEventListener('resize',fitPoster);fitPoster();
 }
-

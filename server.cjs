@@ -14,4 +14,3 @@ http.createServer((req, res) => {
     res.end(data);
   });
 }).listen(Number(process.env.PORT || 5173), '127.0.0.1', () => console.log(`SmartQPass preview: http://127.0.0.1:${process.env.PORT || 5173}`));
-

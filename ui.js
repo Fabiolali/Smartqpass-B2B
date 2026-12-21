@@ -43,11 +43,11 @@ export function confirmAction(title, description, confirmText = '確定', cancel
 }
 
 export function bindLogout(beforeLeave = () => {}) {
-  document.querySelector('#logout').addEventListener('click', async () => {
+  document.querySelector('#logout')?.addEventListener('click', async () => {
     if (!await confirmAction('確認登出', '是否登出攤商後台？')) return;
     beforeLeave();
     sessionStorage.removeItem('smartqpass.merchant.session');
+    sessionStorage.removeItem('smartqpass.merchant.loginAccount');
     window.location.replace('index.html');
   });
 }
-

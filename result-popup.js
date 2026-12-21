@@ -61,4 +61,3 @@ export function createResultPopup(container) {
     hide,
   };
 }
-

@@ -1,0 +1,41 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const moduleFrom = file => import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync(path.join(__dirname, '..', file), 'utf8')).toString('base64'));
+(async () => {
+  const { validatePasswordChange, passwordChangeIsValid } = await moduleFrom('account-validation.js');
+  // All values below are synthetic fixtures, unrelated to an actual account.
+  const valid = { currentPassword: 'fixture-old', newPassword: 'fixture-new', confirmPassword: 'fixture-new' };
+  assert.equal(passwordChangeIsValid(valid), true);
+  assert.equal(passwordChangeIsValid({ ...valid, currentPassword: '' }), false);
+  assert.equal(passwordChangeIsValid({ ...valid, newPassword: '1234567', confirmPassword: '1234567' }), false);
+  assert.equal(passwordChangeIsValid({ ...valid, newPassword: '12345678', confirmPassword: '12345678' }), true);
+  assert.equal(passwordChangeIsValid({ ...valid, confirmPassword: 'different' }), false);
+  assert.equal(validatePasswordChange({ ...valid, confirmPassword: '' }).confirmPassword, '請再次輸入新密碼');
+  assert.equal(passwordChangeIsValid({ ...valid, newPassword: ' pass 12', confirmPassword: ' pass 12' }), true);
+  const storage = new Map();
+  global.sessionStorage = { getItem: key => storage.get(key) ?? null };
+  const api = await moduleFrom('api.js');
+  assert.equal((await api.getAccountInfo()).account, 'acer');
+  storage.set('smartqpass.merchant.loginAccount', 'fixture-user');
+  assert.equal((await api.getAccountInfo()).account, 'fixture-user');
+  global.localStorage = { setItem() { throw new Error('Password must not be stored'); } };
+  assert.equal((await api.changeAccountPassword(valid)).demo, true);
+  api.API_CONFIG.demoMode = false;
+  api.API_CONFIG.accountUrl = 'https://example.test/account';
+  api.API_CONFIG.passwordUrl = 'https://example.test/password';
+  global.fetch = async (url, options) => {
+    assert.equal(options.credentials, 'include');
+    if (url.endsWith('/account')) return { ok: true, json: async () => ({ account: 'server-user' }) };
+    assert.equal(options.method, 'POST');
+    assert.deepEqual(Object.keys(JSON.parse(options.body)).sort(), ['currentPassword', 'newPassword']);
+    return { ok: true, status: 204 };
+  };
+  assert.equal((await api.getAccountInfo()).account, 'server-user');
+  assert.equal((await api.changeAccountPassword(valid)).demo, false);
+  global.fetch = async () => ({ ok: false, status: 422, json: async () => ({ code: 'INVALID_CURRENT_PASSWORD' }) });
+  await assert.rejects(api.changeAccountPassword(valid), error => error.field === 'currentPassword');
+  global.fetch = async () => ({ ok: false, status: 429, json: async () => ({}) });
+  await assert.rejects(api.changeAccountPassword(valid), /嘗試次數過多/);
+  console.log('Passed: account validation, demo without password persistence, API payload, 204 success, wrong-password and rate-limit errors');
+})().catch(error => { console.error(error); process.exit(1); });

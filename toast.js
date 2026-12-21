@@ -23,8 +23,8 @@ export function createSuccessToasts(container, { message = '核銷成功', iconS
       toast.className = `success-toast toast-${theme} ${variant}`;
       const icon = image.cloneNode();
       icon.alt = '';
-      icon.width = 28;
-      icon.height = 28;
+      icon.width = 24;
+      icon.height = 24;
       const text = document.createElement('span');
       text.textContent = message;
       toast.append(icon, text);
@@ -46,4 +46,3 @@ export function createSuccessToasts(container, { message = '核銷成功', iconS
     },
   };
 }
-

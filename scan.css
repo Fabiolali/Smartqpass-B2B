@@ -2,4 +2,3 @@
 @media(max-width:800px){.scan-content{padding:20px;gap:24px}.scan-content h1{font-size:30px}.camera-prompt{padding:24px}.camera-caption{top:16px;left:16px;right:16px}}
 .scanner-guide{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:48px;gap:118px}.scanner-guide p{text-align:center;color:#fff}.scanner-guide img{display:block;max-width:100%;flex-shrink:0}.camera-area:has(.scanner-guide:not([hidden])) .camera-caption{top:auto;bottom:12px;font-size:12px;padding:4px}.scan-button{text-decoration:none}
 .test-scan-button{align-self:flex-start;padding:0 20px;flex-shrink:0}
-

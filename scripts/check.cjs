@@ -22,4 +22,3 @@ const code = qrcode(0, 'M'); code.addData('SMARTQPASS-DEMO-TICKET-ENTRY', 'Byte'
 if (!code.createSvgTag({cellSize:8,margin:32,scalable:true}).includes('<svg')) { failures++; console.error('QR generator failed'); }
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
 console.log(`Passed: ${files.filter(file => /\.(js|cjs)$/.test(file)).length} JS syntax checks, local HTML/CSS resources, QR generator smoke check`);
-

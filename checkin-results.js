@@ -28,4 +28,3 @@ export function showCheckinResult(popup, code, onConfirm) {
   popup.show({ ...CHECKIN_RESULTS[code], onConfirm });
   return true;
 }
-

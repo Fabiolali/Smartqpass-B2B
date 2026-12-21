@@ -66,6 +66,7 @@ form.addEventListener('submit', async (event) => {
   try {
     const result = await login({ account: account.value.trim(), password: password.value }, { signal: AbortSignal.timeout(15000) });
     sessionStorage.setItem('smartqpass.merchant.session', 'active');
+    sessionStorage.setItem('smartqpass.merchant.loginAccount', account.value.trim());
     message.textContent = '';
 
     form.dispatchEvent(new CustomEvent('merchant:login', { detail: result, bubbles: true }));
@@ -79,4 +80,3 @@ form.addEventListener('submit', async (event) => {
     submit.textContent = '登入';
   }
 });
-

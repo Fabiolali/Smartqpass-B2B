@@ -15,4 +15,3 @@ preloadResultIcons(Object.values(CHECKIN_RESULTS).map(result => result.iconSrc))
 document.querySelectorAll('[data-result]').forEach(button => {
   button.addEventListener('click', () => showCheckinResult(popup, button.dataset.result));
 });
-
