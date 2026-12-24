@@ -50,3 +50,7 @@ body .tag-selection:focus-within{border-color:#838383!important}
 /* Platform-managed location and account help copy. */
 .dashboard-body .location-help,
 .account-content #account-help{font-size:14px}
+
+/* Shared placeholder weight on desktop and mobile, including the custom tag prompt. */
+input::placeholder,textarea::placeholder{font-weight:500;opacity:1}
+.tags-placeholder{font-weight:500}
