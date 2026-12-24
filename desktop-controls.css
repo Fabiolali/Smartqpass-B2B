@@ -1,6 +1,6 @@
 /* V3: desktop controls share a 44px outer height; mobile layouts stay independent. */
 @media screen and (min-width:601px){
-  body button:not(.call-buttons button){
+  body button:not(.call-buttons button):not(.selected-tag):not(.tag-option){
     box-sizing:border-box;
     height:44px!important;
     min-height:44px!important;
