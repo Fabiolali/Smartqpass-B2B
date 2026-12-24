@@ -19,5 +19,8 @@
 .sheet-actions>span:nth-child(3){background:#1731cf;border-color:#1731cf;color:#fff}
 
 /* Narrow the outer preview card while keeping its 300px simulation. */
-.merchant-content .preview-card{width:100%;max-width:380px;padding:16px;justify-self:start}
-@media(min-width:1001px){.merchant-layout{grid-template-columns:minmax(0,1fr) 380px}}
+.merchant-content .preview-card{width:100%;max-width:420px;padding:16px;justify-self:start}
+@media(min-width:1001px){.merchant-layout{grid-template-columns:minmax(0,1fr) 420px}}
+
+/* Scale the complete 300px mock, including typography, to 360px. */
+.merchant-sheet-preview{zoom:1.2;max-width:calc(100% / 1.2)}

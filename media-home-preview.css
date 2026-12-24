@@ -35,3 +35,6 @@
 .exhibition-preview .visitor-nav{bottom:7px;left:22px;right:22px;padding:5px;gap:3px}
 .exhibition-preview .visitor-nav>span{font-size:9px;line-height:12px;padding:5px 0;gap:3px}
 .exhibition-preview .visitor-nav img,.exhibition-preview .visitor-nav svg{width:14px;height:14px}
+
+/* Scale the complete 300px mock, including typography, to 360px. */
+.exhibition-preview{zoom:1.2;max-width:calc(100% / 1.2)}
