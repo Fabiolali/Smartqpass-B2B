@@ -107,7 +107,7 @@ try { const queue = JSON.parse(sessionStorage.getItem('smartqpass.demo.queue') |
 // Fit the whole phone inside the desktop viewport; keep its content scrollable.
 const phonePreview = $('.exhibition-preview');
 function fitPhonePreview() {
-  if (window.innerWidth <= 600) { phonePreview.style.zoom = ''; return; }
+
   const card = $('.media-preview-card');
   const cardStyle = getComputedStyle(card);
   const availableWidth = card.clientWidth - parseFloat(cardStyle.paddingLeft) - parseFloat(cardStyle.paddingRight);
