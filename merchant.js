@@ -171,3 +171,20 @@ try {
   for (const [key, control] of Object.entries(controls)) control.value = draft[key];
   fields.disabled = false; updateTags(); update();
 } catch (error) { message.textContent = error.message; message.hidden = false; }
+
+// Resize only the phone viewport, preserving all existing text and control sizes.
+const merchantPhonePreview = document.querySelector('.merchant-sheet-preview');
+function fitMerchantPhonePreview() {
+  const card = document.querySelector('.preview-card');
+  const cardStyle = getComputedStyle(card);
+  const zoom = 1.2;
+  const availableWidth = card.clientWidth - parseFloat(cardStyle.paddingLeft) - parseFloat(cardStyle.paddingRight);
+  const documentTop = merchantPhonePreview.getBoundingClientRect().top + window.scrollY;
+  const availableHeight = window.innerHeight - documentTop - parseFloat(cardStyle.paddingBottom) - 24;
+  const height = Math.max(120, Math.min(508 * zoom, availableHeight, availableWidth * 656 / 300));
+  merchantPhonePreview.style.height = `${height / zoom}px`;
+  merchantPhonePreview.style.width = `${height * 300 / 656 / zoom}px`;
+}
+window.addEventListener('resize', fitMerchantPhonePreview);
+document.fonts.ready.then(fitMerchantPhonePreview);
+fitMerchantPhonePreview();
