@@ -40,3 +40,8 @@ body .tag-selection:focus-within{border-color:#838383!important}
 .dashboard-body .queue-settings .setting-row p{font-size:16px;line-height:24px}
 
 .dashboard-body .stats p{color:#575757}
+
+/* Settings cards match the merchant editor's horizontal content inset on phones. */
+@media(max-width:600px){
+  .settings-content .qr-tools,.settings-content .settings-menu{padding-left:24px;padding-right:24px}
+}
