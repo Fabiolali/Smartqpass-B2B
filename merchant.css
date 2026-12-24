@@ -12,7 +12,7 @@
 #merchant-form,#merchant-fields{display:flex;flex-direction:column;gap:20px;min-width:0;max-width:none;width:100%;margin:0;padding:0;border:0}
 .merchant-field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .merchant-field label,.tag-field>span{font-size:16px;font-weight:500;line-height:24px}
-.merchant-field input,.merchant-field textarea{width:100%;min-width:0;border:1px solid #c4c4c4;border-radius:8px;padding:12px;font:500 16px/24px Inter,"Noto Sans TC",Arial,sans-serif;background:#fff;color:#000}
+.merchant-field input,.merchant-field textarea{width:100%;min-width:0;border:1.5px solid #c4c4c4;border-radius:8px;padding:12px;font:500 16px/24px Inter,"Noto Sans TC",Arial,sans-serif;background:#fff;color:#000}
 .merchant-field input{height:48px}
 .merchant-field input::placeholder,.merchant-field textarea::placeholder{color:#b8b8b8;opacity:1}
 .merchant-field input:disabled,.merchant-field textarea:disabled{background:#f0f0f0}
@@ -22,7 +22,7 @@
 .counted-control{position:relative;min-width:0}
 .character-count{display:block;align-self:stretch;flex:0 0 auto;text-align:right;font-size:14px;line-height:20px;color:#828282;pointer-events:none;padding:0 12px 12px;background:#fff}
 .character-count.over-limit,.merchant-error{color:#f16d72}
-.multiline{display:flex;flex-direction:column;height:auto;border:1px solid #c4c4c4;border-radius:8px;background:#fff;overflow:hidden}
+.multiline{display:flex;flex-direction:column;height:auto;border:1.5px solid #c4c4c4;border-radius:8px;background:#fff;overflow:hidden}
 .multiline:has(textarea[aria-invalid="true"]){border-color:#f16d72}
 .multiline textarea{display:block;resize:none;min-height:48px;height:48px;flex:0 0 auto;overflow:hidden;border:0;border-radius:0;padding:12px;color:transparent;caret-color:#000;position:relative;background:transparent}
 .multiline textarea,.text-mirror{font-kerning:none;font-variant-ligatures:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
@@ -30,7 +30,7 @@
 .text-mirror .excess{color:#f16d72}
 .dashboard-body .merchant-error{font-size:14px;line-height:20px;margin:0}
 .merchant-error[hidden]{display:none}
-.tag-selection{min-height:58px;border:1px solid #c4c4c4;border-radius:8px;display:flex;align-items:center;padding:10px 12px;gap:8px;cursor:pointer}
+.tag-selection{min-height:58px;border:1.5px solid #c4c4c4;border-radius:8px;display:flex;align-items:center;padding:10px 12px;gap:8px;cursor:pointer}
 #selected-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
 .tags-placeholder{font-size:16px;line-height:24px;color:#b8b8b8;cursor:pointer}
 #toggle-tags{background:none;border:0;color:#828282;display:grid;place-items:center;align-self:flex-start;padding:0;width:28px;height:32px;flex-shrink:0}
@@ -38,7 +38,7 @@
 #toggle-tags[aria-expanded="true"] svg{transform:rotate(180deg)}
 .selected-tag{border:0;display:flex;align-items:center;gap:4px;background:#e9eff6;color:var(--primary);border-radius:4px;padding:4px 8px 4px 12px;min-height:32px;font-size:16px;line-height:24px;font-weight:500}
 .tag-icon{display:block;flex:0 0 16px;width:16px;height:16px;background:currentColor;mask-size:contain;mask-position:center;mask-repeat:no-repeat;-webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat}
-#tag-options{border:1px solid #c4c4c4;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:12px}
+#tag-options{border:1.5px solid #c4c4c4;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:12px}
 #tag-options[hidden]{display:none}
 .dashboard-body #tags-help{color:#828282;font-size:14px;line-height:20px}
 #available-tags{display:flex;flex-wrap:wrap;gap:8px}

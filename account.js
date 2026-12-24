@@ -67,7 +67,7 @@ async function mayLeave() {
   if (saving || checkingLeave) return false;
   if (!dirty()) return true;
   checkingLeave = true;
-  try { return await confirmAction('尚未儲存修改', '是否要離開此頁面？', '確定', true, false, { compact: true }); }
+  try { return await confirmAction('尚未儲存修改', '是否要離開此頁面？', '離開', true, false, { compact: true }); }
   finally { checkingLeave = false; }
 }
 document.querySelectorAll('.sidebar a, #back-settings').forEach(link => link.addEventListener('click', async event => {
