@@ -1,5 +1,5 @@
 import { confirmAction, skipBatchReminder, resetBatchReminder, bindLogout } from './ui.js';
-import { API_CONFIG, getDashboard, callNumbers, updateQueueSettings, getMerchantProfile } from './api.js';
+import { API_CONFIG, CALL_NUMBER_LIMIT, nextCallNumber, getDashboard, callNumbers, updateQueueSettings, getMerchantProfile } from './api.js';
 
 if (!sessionStorage.getItem('smartqpass.merchant.session')) window.location.replace('index.html');
 const $ = (selector) => document.querySelector(selector);
@@ -21,7 +21,7 @@ function render() {
     $(selector).setAttribute('aria-checked', String(checked));
 
   }
-  document.querySelectorAll('[data-increment]').forEach(button => { button.disabled = busy || state.currentNumber >= state.issuedCount; });
+  document.querySelectorAll('[data-increment]').forEach(button => { button.disabled = busy || state.currentNumber >= CALL_NUMBER_LIMIT; });
   $('#open-switch').disabled = busy;
   $('#repeat-switch').disabled = busy;
 }
@@ -34,9 +34,9 @@ async function mutate(operation) {
   finally { busy = false; render(); }
 }
 document.querySelectorAll('[data-increment]').forEach(button => button.addEventListener('click', async () => {
-  if (!state || busy) return;
+  if (!state || busy || state.currentNumber >= CALL_NUMBER_LIMIT) return;
   const increment = Number(button.dataset.increment);
-  const target = Math.min(state.issuedCount, state.currentNumber + increment);
+  const target = nextCallNumber(state.currentNumber, increment);
   if (increment > 1 && !skipBatchReminder() && !await confirmAction(`確認一次叫 ${increment} 號？`, `目前跳號將由 ${String(state.currentNumber).padStart(4, '0')} 推進到 ${String(target).padStart(4, '0')}`, '確定', true, true)) return;
   await mutate(() => callNumbers(increment));
 }));

@@ -18,6 +18,8 @@ export async function login({ account, password }, { signal } = {}) {
 }
 
 const demoKey = 'smartqpass.demo.queue';
+export const CALL_NUMBER_LIMIT = 9999;
+export const nextCallNumber = (current, increment) => Math.min(CALL_NUMBER_LIMIT, current + increment);
 const demoBoothNumber = value => !value || /^\d+$/.test(String(value).trim()) ? 'A-13' : value;
 const initialQueue = { merchantName: 'ASES', booth: 'A-13攤位', currentNumber: 30, issuedCount: 56, redeemedCount: 27, isOpen: true, allowRepeat: false };
 async function dashboardRequest(action, payload = {}) {
@@ -26,7 +28,7 @@ async function dashboardRequest(action, payload = {}) {
     if (action !== 'get') {
       try { state = { ...state, ...JSON.parse(sessionStorage.getItem(demoKey) || 'null') }; } catch {}
     }
-    if (action === 'call') state.currentNumber = Math.min(state.issuedCount, state.currentNumber + payload.increment);
+    if (action === 'call') state.currentNumber = nextCallNumber(state.currentNumber, payload.increment);
     if (action === 'settings') Object.assign(state, payload);
     // 已發布資料優先於展示隊列的初始值；重新整理只重置叫號等測試資料。
     try {
