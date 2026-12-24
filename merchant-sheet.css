@@ -1,0 +1,19 @@
+/* Consumer map sheet simulation; intentionally scoped away from the Banner preview. */
+.merchant-sheet-preview{position:relative;width:300px;max-width:100%;height:508px;margin:0 auto 12px;overflow:hidden;border:1.5px solid #c4c4c4;border-radius:12px;background:#e8edf2;color:#202a3a;font-family:Arial,"Noto Sans TC",sans-serif}
+.merchant-map-backdrop{position:absolute;inset:0;background:url('assets/merchant-map-reference.png') top center/100% auto no-repeat}
+.merchant-bottom-sheet{position:absolute;bottom:0;left:0;right:0;min-height:46.5%;max-height:82%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:16px 16px 0 0;background:#fff;padding:14px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.sheet-handle{width:27px;height:3px;border-radius:3px;background:#e0e6ef;align-self:center;margin-bottom:2px;flex-shrink:0}
+.sheet-close{position:absolute;right:12px;top:27px;width:22px;height:22px;border-radius:50%;background:#f1f4f8;color:#718096;display:grid;place-items:center;font-size:17px;line-height:1}
+.sheet-meta{display:flex;align-items:flex-start;gap:5px;padding-right:28px;font-size:8px;font-weight:700;line-height:12px;color:#2b83c8;overflow-wrap:anywhere}
+.sheet-meta>#preview-booth{background:#365eee;color:#fff;border-radius:7px;padding:1px 6px;font-size:9px;line-height:12px;white-space:nowrap;flex-shrink:0}
+.merchant-bottom-sheet #preview-name{margin:0;font-size:13px;line-height:18px;font-weight:700;overflow-wrap:anywhere}
+.dashboard-body .merchant-bottom-sheet p{margin:0;font-size:9px;line-height:14px;color:#536178;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}
+.merchant-bottom-sheet .sheet-introduction{margin:1px 0 0}
+.sheet-tags{display:flex;flex-wrap:wrap;gap:5px}
+.sheet-tags span{background:#f0f6ff;color:#244de4;border-radius:12px;padding:3px 7px;font-size:8px;line-height:11px;font-weight:700;overflow-wrap:anywhere}
+.sheet-experience{border:1px solid #e0efff;border-radius:12px;background:#f4faff;padding:8px}
+.sheet-experience h4{margin:0;font-size:9px;line-height:14px;color:#245c88}
+.sheet-actions{display:flex;gap:5px;margin-top:1px}
+.sheet-actions>span{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 1px;border:1px solid #e3e9f0;border-radius:9px;background:#fff;color:#435068;font-size:8px;line-height:12px;font-weight:700;white-space:nowrap}
+.sheet-actions>span:nth-child(2){background:#59a5f4;border-color:#59a5f4;color:#fff}
+.sheet-actions>span:nth-child(3){background:#1731cf;border-color:#1731cf;color:#fff}

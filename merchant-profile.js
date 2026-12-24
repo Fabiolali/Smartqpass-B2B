@@ -1,7 +1,7 @@
 // 展示用主辦方標籤；正式環境可由 profile.availableTags 提供。
 export const DEMO_TAGS = ['筆電','電競周邊','穿戴裝置','AI應用','影音設備','智慧家居','機器人','互動體驗','教育科技','創作者工具','桌上型電腦','專業螢幕','電腦零組件','儲存設備','網通設備','資安軟體','虛擬實境','綠色科技'];
 export const DEMO_LOCATION = '南港展覽館1館 1F A區第 1 排';
-export const TEXT_LIMITS = { introduction: 126, experience: 63 };
+export const TEXT_LIMITS = { introduction: 50, experience: 32 };
 const segmenter = new Intl.Segmenter('zh-Hant', { granularity: 'grapheme' });
 export const characters = text => [...segmenter.segment(text)].map(item => item.segment);
 export function normalizeProfile(profile = {}, demo = false) {

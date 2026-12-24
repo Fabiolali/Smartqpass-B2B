@@ -79,7 +79,7 @@ function syncMirrorLayout(key) {
 function updatePreview() {
   $('#booth-number').value = draft.boothNumber;
   $('#preview-name').textContent = draft.merchantName.trim() || '攤商名稱';
-  for (const selector of ['#preview-address', '#preview-location']) $(selector).textContent = draft.location || '尚未填寫位置說明';
+  $('#preview-address').textContent = draft.location || '尚未填寫位置說明';
   $('#preview-introduction').textContent = draft.introduction || '尚未填寫攤商介紹';
   $('#preview-experience').textContent = draft.experience || '尚未填寫現場體驗亮點';
   $('#preview-booth').textContent = draft.boothNumber || 'A-13';
@@ -173,7 +173,6 @@ try {
   if (queue) {
     $('#preview-number').textContent = String(queue.currentNumber ?? 0).padStart(4, '0');
     $('#preview-waiting').textContent = `${String(Math.max(0, (queue.issuedCount ?? 0) - (queue.currentNumber ?? 0))).padStart(2, '0')} 組`;
-    $('#preview-status').textContent = queue.isOpen ? '開放取號' : '暫停取號';
   }
   fields.disabled = false; updateTags(); update();
 } catch (error) { message.textContent = error.message; message.hidden = false; }
