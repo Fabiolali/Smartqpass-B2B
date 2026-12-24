@@ -32,3 +32,5 @@
 /* Match the advertising preview card spacing as well as phone dimensions. */
 .merchant-content .preview-card{gap:20px}
 .merchant-sheet-preview{margin-bottom:0}
+
+@media(max-width:600px){.merchant-content .introduction-card,.merchant-content .preview-card{padding:16px}}

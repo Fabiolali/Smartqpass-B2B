@@ -48,3 +48,5 @@
 .exhibition-preview .visitor-media-slot{height:auto;aspect-ratio:var(--ad-image-ratio)}
 
 #preview-media-placeholder{font-size:12px}
+
+@media(max-width:600px){.media-settings-content .media-editor,.media-settings-content .media-preview-card{padding:16px}}
