@@ -47,3 +47,6 @@ body .tag-selection:focus-within{border-color:#838383!important}
   .merchant-content .introduction-card,.merchant-content .preview-card,
   .media-settings-content .media-editor,.media-settings-content .media-preview-card{padding:16px}
 }
+/* Platform-managed location and account help copy. */
+.dashboard-body .location-help,
+.account-content #account-help{font-size:14px}
