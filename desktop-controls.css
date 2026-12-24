@@ -60,3 +60,13 @@ body input[aria-invalid="true"],
 body textarea[aria-invalid="true"],
 body .multiline:has(textarea[aria-invalid="true"]),
 body .tag-selection[aria-invalid="true"]{border-color:#f16d72!important}
+
+/* Shared validation and request-error copy, matching invalid input borders. */
+body .field-error,
+body .merchant-error,
+body #form-message[data-kind="error"],
+body #account-message[data-kind="error"],
+body #merchant-message,
+body #media-settings-message,
+body #settings-message,
+body #camera-message{color:#f16d72!important;font-size:14px!important}
