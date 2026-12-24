@@ -51,3 +51,7 @@
 @media(max-width:1000px){.media-settings-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.7fr)}.media-settings-content .media-editor,.media-settings-content .media-preview-card{padding:20px}}
 @media(max-width:800px){.media-settings-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.media-settings-content .media-editor,.media-settings-content .media-preview-card{padding:16px}.media-settings-heading{gap:8px;flex-wrap:wrap}#publish-media{width:100px;height:44px;padding:8px}.media-settings-content .toast-stack{left:0;bottom:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom,0px) + 24px)}#media-placeholder{font-size:14px}}
+
+/* Match the merchant page outer preview width; keep the 300px simulation. */
+.media-settings-content .media-preview-card{width:100%;max-width:380px;padding:16px;justify-self:start}
+@media(min-width:1001px){.media-settings-layout{grid-template-columns:minmax(0,1fr) 380px}}
