@@ -169,10 +169,5 @@ window.addEventListener('pageshow', event => {
 try {
   draft = normalizeProfile(await getMerchantProfile(), API_CONFIG.demoMode); baseline = structuredClone(draft);
   for (const [key, control] of Object.entries(controls)) control.value = draft[key];
-  let queue; try { queue = JSON.parse(sessionStorage.getItem('smartqpass.demo.queue') || 'null'); } catch {}
-  if (queue) {
-    $('#preview-number').textContent = String(queue.currentNumber ?? 0).padStart(4, '0');
-    $('#preview-waiting').textContent = `${String(Math.max(0, (queue.issuedCount ?? 0) - (queue.currentNumber ?? 0))).padStart(2, '0')} 組`;
-  }
   fields.disabled = false; updateTags(); update();
 } catch (error) { message.textContent = error.message; message.hidden = false; }
