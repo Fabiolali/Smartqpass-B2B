@@ -103,3 +103,18 @@ try {
 
 // Preview-only queue snapshot; consumer services are integrated separately.
 try { const queue = JSON.parse(sessionStorage.getItem('smartqpass.demo.queue') || 'null'); $('#preview-merchant-number').textContent = String(queue?.currentNumber ?? 0).padStart(4, '0'); } catch {}
+
+// Fit the whole phone inside the desktop viewport; keep its content scrollable.
+const phonePreview = $('.exhibition-preview');
+function fitPhonePreview() {
+  if (window.innerWidth <= 600) { phonePreview.style.zoom = ''; return; }
+  const card = $('.media-preview-card');
+  const cardStyle = getComputedStyle(card);
+  const availableWidth = card.clientWidth - parseFloat(cardStyle.paddingLeft) - parseFloat(cardStyle.paddingRight);
+  const documentTop = phonePreview.getBoundingClientRect().top + window.scrollY;
+  const availableHeight = window.innerHeight - documentTop - parseFloat(cardStyle.paddingBottom) - 24;
+  phonePreview.style.zoom = String(Math.max(0.1, Math.min(1.2, availableWidth / 300, availableHeight / 656)));
+}
+window.addEventListener('resize', fitPhonePreview);
+document.fonts.ready.then(fitPhonePreview);
+fitPhonePreview();
