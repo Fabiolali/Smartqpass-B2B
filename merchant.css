@@ -30,7 +30,7 @@
 .text-mirror .excess{color:#f16d72}
 .dashboard-body .merchant-error{font-size:14px;line-height:20px;margin:0}
 .merchant-error[hidden]{display:none}
-.tag-selection{min-height:58px;border:1.5px solid #c4c4c4;border-radius:8px;display:flex;align-items:center;padding:10px 12px;gap:8px;cursor:pointer}
+.tag-selection{min-height:54px;border:1.5px solid #c4c4c4;border-radius:8px;display:flex;align-items:center;padding:8px 12px;gap:12px;cursor:pointer}
 #selected-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
 .tags-placeholder{font-size:16px;line-height:24px;color:#b8b8b8;cursor:pointer}
 #toggle-tags{background:none;border:0;color:#828282;display:grid;place-items:center;align-self:flex-start;padding:0;width:28px;height:32px;flex-shrink:0}
