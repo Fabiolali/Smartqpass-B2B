@@ -17,3 +17,7 @@
 .sheet-actions>span{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 1px;border:1px solid #e3e9f0;border-radius:9px;background:#fff;color:#435068;font-size:8px;line-height:12px;font-weight:700;white-space:nowrap}
 .sheet-actions>span:nth-child(2){background:#59a5f4;border-color:#59a5f4;color:#fff}
 .sheet-actions>span:nth-child(3){background:#1731cf;border-color:#1731cf;color:#fff}
+
+/* Narrow the outer preview card while keeping its 300px simulation. */
+.merchant-content .preview-card{width:100%;max-width:334px;padding:16px;justify-self:start}
+@media(min-width:1001px){.merchant-layout{grid-template-columns:minmax(0,1fr) 334px}}
