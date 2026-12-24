@@ -46,3 +46,5 @@
 /* Banner and empty-ticket panel use the same 300px-reference dimensions. */
 .exhibition-preview .empty-tickets{height:auto;aspect-ratio:var(--ad-image-ratio);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
 .exhibition-preview .visitor-media-slot{height:auto;aspect-ratio:var(--ad-image-ratio)}
+
+#preview-media-placeholder{font-size:12px}
