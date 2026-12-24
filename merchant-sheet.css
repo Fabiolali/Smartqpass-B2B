@@ -28,3 +28,7 @@
 @media(min-width:601px){.merchant-content .introduction-card,.merchant-content .preview-card{padding-top:24px}}
 
 .merchant-content .introduction-card,.merchant-content .preview-card{padding-left:24px;padding-right:24px}
+
+/* Match the advertising preview card spacing as well as phone dimensions. */
+.merchant-content .preview-card{gap:20px}
+.merchant-sheet-preview{margin-bottom:0}
