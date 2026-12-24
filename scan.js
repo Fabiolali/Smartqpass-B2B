@@ -41,6 +41,7 @@ function stopCamera() {
   successToasts.clear();
 }
 function showError(heading, text) {
+  prompt.dataset.kind = 'error';
   title.textContent = heading;
   message.textContent = text;
   prompt.hidden = false;

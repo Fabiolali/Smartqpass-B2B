@@ -69,7 +69,13 @@ body #account-message[data-kind="error"],
 body #merchant-message,
 body #media-settings-message,
 body #settings-message,
-body #camera-message{color:#f16d72!important;font-size:14px!important}
+body #camera-prompt[data-kind="error"] #camera-message{color:#f16d72!important;font-size:14px!important}
 
 /* The forgot-password support prompt shares the form-message appearance. */
 body #form-message[data-kind="info"]{color:#f16d72!important;font-size:14px!important}
+
+/* Error dialogs and browser-capability failures share the same error tokens. */
+body .result-copy h2,
+body .result-copy p,
+body #camera-prompt[data-kind="error"] #camera-title,
+body #feedback{color:#f16d72!important;font-size:14px!important}
