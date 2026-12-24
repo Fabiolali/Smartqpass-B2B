@@ -54,3 +54,9 @@ body .tag-selection:not([aria-invalid="true"]):focus-within{border-color:#838383
 /* Shared placeholder weight on desktop and mobile, including the custom tag prompt. */
 input::placeholder,textarea::placeholder{font-weight:500;opacity:1}
 .tags-placeholder{font-weight:500}
+
+/* Invalid state must remain visible while typing. */
+body input[aria-invalid="true"],
+body textarea[aria-invalid="true"],
+body .multiline:has(textarea[aria-invalid="true"]),
+body .tag-selection[aria-invalid="true"]{border-color:#f16d72!important}

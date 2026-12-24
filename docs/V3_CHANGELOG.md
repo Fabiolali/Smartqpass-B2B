@@ -132,3 +132,5 @@
 - 全站 input／textarea placeholder 與標籤自訂 placeholder 字重統一 500（Medium），手機與電腦共用。
 
 - 錯誤狀態外框優先於焦點灰色：標記 aria-invalid=true 的輸入框／多行框，選中輸入時維持原本錯誤紅色；一般狀態焦點仍為 #838383。
+
+- 補上明確的 aria-invalid 錯誤外框優先規則（#f16d72），同時更新全頁共用樣式載入版本，避免持續讀取舊的焦點樣式快取。
