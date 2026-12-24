@@ -1,0 +1,37 @@
+/* Consumer home mock scaled to 300px; only affects advertising preview. */
+.exhibition-preview{width:300px;height:508px;background:#f4f4f4;color:#002a60}
+.exhibition-preview .exhibition-scroll{padding-bottom:78px}
+.exhibition-preview .exhibition-header{gap:7px;padding:12px 3px 16px;align-items:center}
+.exhibition-preview .exhibition-header p{color:#3989c5;font-size:9px;line-height:13px}
+.exhibition-preview .exhibition-header strong{font-size:10px;line-height:14px}
+.exhibition-preview .visitor-tickets{border-radius:18px;font-size:8px;padding:8px 7px;gap:0}
+.exhibition-preview .visitor-tickets svg{display:none}
+.exhibition-preview .exhibition-body{padding:8px 3px}
+.exhibition-preview .visitor-search{padding:10px 11px;gap:8px;font-size:10px;line-height:15px;border-radius:22px;margin-bottom:10px}
+.exhibition-preview .visitor-search svg{width:12px;height:12px}
+.exhibition-preview .ai-radar{padding:15px 16px;border-radius:17px;background:linear-gradient(110deg,#2856bf,#5cafff);gap:8px;margin-bottom:12px;min-height:64px}
+.exhibition-preview .ai-radar h3{font-size:12px;line-height:16px;margin:0 0 3px}
+.exhibition-preview .ai-radar p{font-size:9px;line-height:13px}
+.exhibition-preview .ai-radar>span{width:auto;height:auto;border-radius:18px;padding:7px 10px;white-space:nowrap;background:#2857ba;font-size:9px;line-height:12px}
+.exhibition-preview .visitor-section-title{margin:12px 0 9px;gap:5px}
+.exhibition-preview .visitor-section-title h3{font-size:12px;line-height:16px}
+.exhibition-preview .visitor-section-title>span{font-size:9px;line-height:14px}
+.exhibition-preview .visitor-card{border-radius:18px;box-shadow:0 1px 2px #0000000a;margin-bottom:11px}
+.exhibition-preview .empty-tickets{padding:17px 10px 16px}
+.exhibition-preview .empty-tickets p{font-size:10px;line-height:14px}
+.exhibition-preview .visitor-scan-action{padding:8px 16px;font-size:9px;line-height:13px;margin-top:8px;background:#192bce}
+.exhibition-preview .visitor-scan-action img{width:10px;height:10px}
+.exhibition-preview .visitor-media-slot{aspect-ratio:57/12;border-radius:17px;margin-bottom:11px}
+.exhibition-preview .preview-merchant{padding:18px 16px 16px}
+.exhibition-preview .preview-merchant-meta{font-size:9px;line-height:16px;gap:9px;margin:0 0 3px;color:#235ade;align-items:flex-start}
+.exhibition-preview .merchant-heart{font-size:23px;line-height:24px;color:#626262;flex-shrink:0}
+.exhibition-preview .preview-merchant h3{font-size:13px;line-height:18px;margin:0 0 12px;font-weight:700;display:block;overflow-wrap:anywhere}
+.exhibition-preview .preview-merchant p{font-size:9.5px;line-height:14px;color:#636363;overflow-wrap:anywhere}
+.preview-merchant-footer{border-top:1px solid #e3e3e3;margin-top:12px;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.preview-merchant-footer>strong{font-size:10px;line-height:16px;white-space:nowrap}
+.preview-card-actions{display:flex;gap:2px}
+.preview-card-actions>span{display:flex;align-items:center;justify-content:center;gap:2px;padding:7px 6px;background:#5ba9f5;color:white;border-radius:18px;font-size:8px;line-height:12px;font-weight:700;white-space:nowrap}
+.preview-card-actions>span+span{background:#192bce}
+.exhibition-preview .visitor-nav{bottom:7px;left:22px;right:22px;padding:5px;gap:3px}
+.exhibition-preview .visitor-nav>span{font-size:9px;line-height:12px;padding:5px 0;gap:3px}
+.exhibition-preview .visitor-nav img,.exhibition-preview .visitor-nav svg{width:14px;height:14px}

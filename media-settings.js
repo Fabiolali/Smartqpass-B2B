@@ -100,3 +100,6 @@ try {
   try { await paint(draft); } catch (error) { showError(error); }
   ready = true; syncControls();
 } catch (error) { showError(error); }
+
+// Preview-only queue snapshot; consumer services are integrated separately.
+try { const queue = JSON.parse(sessionStorage.getItem('smartqpass.demo.queue') || 'null'); $('#preview-merchant-number').textContent = String(queue?.currentNumber ?? 0).padStart(4, '0'); } catch {}
