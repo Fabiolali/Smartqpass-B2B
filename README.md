@@ -1,6 +1,6 @@
-# SmartQPass 智序遊｜攤商後台 V2
+# SmartQPass 智序遊｜攤商後台 V3
 
-原生 HTML、CSS、JavaScript 的第二版前端交付，包含桌機、平板與手機版。沒有框架或建置步驟，QR Code 產生器已隨專案附上，不依賴執行時 CDN。
+原生 HTML、CSS、JavaScript 的第三版前端交付，包含桌機、平板與手機版。沒有框架或建置步驟，QR Code 產生器已隨專案附上，不依賴執行時 CDN。
 
 ## 啟動
 
@@ -18,7 +18,7 @@ npm run check
 
 這會檢查 JavaScript 語法與 HTML/CSS 引用的本機檔案，並驗證 QR Code 產生器。未包含實機瀏覽器或正式 API 整合測試。
 
-## 第二版範圍
+## 目前頁面範圍
 
 | 頁面 | 檔案 | 功能 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ npm run check
 
 ## 後端接手必讀
 
-請先閱讀 [後端交接說明](docs/BACKEND_HANDOFF.md)。目前 `api.js` 的 `demoMode` 為 `true`：任意非空帳密均可進入展示，不是真實登入；相機尚未接 QR 解碼／核銷服務；看板號碼為開啟時快照，尚無跨裝置同步；QR Code 為展示內容，未連接參觀者取號網址。
+請先閱讀 [V3 目前定稿交接](docs/V3_HANDOFF.md)（另附 [純文字版](docs/V3_HANDOFF.txt)）及 [後端交接說明](docs/BACKEND_HANDOFF.md)。目前 `api.js` 的 `demoMode` 為 `true`：任意非空帳密均可進入展示，不是真實登入；相機尚未接 QR 解碼／核銷服務；看板號碼為開啟時快照，尚無跨裝置同步；QR Code 為展示內容，未連接參觀者取號網址。
 
 這些功能需要後端接入後才能投入正式營運。正式權限由伺服器驗證，不能依賴前端 sessionStorage 標記。
 
@@ -52,7 +52,7 @@ npm run check
 
 ## 交付與部署
 
-交付快照：2026-12-21，V2。第一版保留於 GitHub `main` 分支；第二版位於 `codex/v2` 分支。直接以任一靜態 HTTP 伺服器提供本專案即可；正式環境需 HTTPS，並依後端架構設定路由、Cookie 與 API。
+交付快照：2026-12-24，V3（codex/v3）。第一版保留於 GitHub `main` 分支；第二版位於 `codex/v2` 分支。直接以任一靜態 HTTP 伺服器提供本專案即可；正式環境需 HTTPS，並依後端架構設定路由、Cookie 與 API。
 
 現有測試站：https://smartqpass-b2b-mobile-test-20261214.s09950017.chatgpt.site （存取仍依測試站帳號權限）
 
