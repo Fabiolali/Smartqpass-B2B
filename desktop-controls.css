@@ -23,3 +23,9 @@
   .switch::before{top:4px}
   #remove-media{width:36px;height:36px;min-height:36px}
 }
+
+/* Shared typing focus state on desktop and mobile. */
+body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):focus,
+body textarea:focus,
+body .multiline:focus-within,
+body .tag-selection:focus-within{border-color:#838383!important}
