@@ -25,10 +25,10 @@
 }
 
 /* Shared typing focus state on desktop and mobile. */
-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):focus,
-body textarea:focus,
-body .multiline:focus-within,
-body .tag-selection:focus-within{border-color:#838383!important}
+body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([aria-invalid="true"]):focus,
+body textarea:not([aria-invalid="true"]):focus,
+body .multiline:not(:has(textarea[aria-invalid="true"])):focus-within,
+body .tag-selection:not([aria-invalid="true"]):focus-within{border-color:#838383!important}
 
 /* Dashboard secondary copy: call guidance, statistics labels and ticket settings. */
 .dashboard-body .call-card>.secondary,
