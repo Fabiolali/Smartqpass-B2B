@@ -10,7 +10,7 @@
 input:not([type="checkbox"]):disabled{background:#f0f0f0}
 
 
-@media(min-width:601px){.login-page{flex-direction:row}.brand{flex:0 0 45%;min-height:100svh;height:auto}.brand-art{inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;object-fit:cover;object-position:center}.login-panel{flex:0 0 55%;padding:40px 24px}}
+@media(min-width:601px){.login-page{flex-direction:row}.brand{flex:0 0 50%;min-height:100svh;height:auto}.brand-art{inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;object-fit:cover;object-position:center}.login-panel{flex:0 0 50%;padding:40px 24px}}
 /* Shared placeholder token for all form controls. */
 input::placeholder,textarea::placeholder{color:#B8B8B8;opacity:1}
 .required{color:#D74646}
