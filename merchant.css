@@ -36,7 +36,7 @@
 #toggle-tags{background:none;border:0;color:#828282;display:grid;place-items:center;align-self:flex-start;padding:0;width:28px;height:32px;flex-shrink:0}
 #toggle-tags svg{fill:none;stroke:currentColor;stroke-width:2}
 #toggle-tags[aria-expanded="true"] svg{transform:rotate(180deg)}
-.selected-tag{border:0;display:flex;align-items:center;gap:4px;background:#e9eff6;color:var(--primary);border-radius:4px;padding:4px 8px 4px 12px;min-height:32px;font-size:16px;line-height:24px;font-weight:500}
+.selected-tag{border:1.5px solid #e9eff6;display:flex;align-items:center;gap:4px;background:#e9eff6;color:var(--primary);border-radius:4px;padding:4px 8px 4px 12px;min-height:32px;font-size:16px;line-height:24px;font-weight:500}
 .tag-icon{display:block;flex:0 0 16px;width:16px;height:16px;background:currentColor;mask-size:contain;mask-position:center;mask-repeat:no-repeat;-webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat}
 #tag-options{border:1.5px solid #c4c4c4;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:12px}
 #tag-options[hidden]{display:none}
