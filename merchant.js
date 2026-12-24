@@ -181,7 +181,7 @@ function fitMerchantPhonePreview() {
   const availableWidth = card.clientWidth - parseFloat(cardStyle.paddingLeft) - parseFloat(cardStyle.paddingRight);
   const documentTop = merchantPhonePreview.getBoundingClientRect().top + window.scrollY;
   const availableHeight = window.innerHeight - documentTop - parseFloat(cardStyle.paddingBottom) - 24;
-  const height = Math.max(120, Math.min(508 * zoom, availableHeight, availableWidth * 656 / 300));
+  const height = Math.max(120, Math.min(656 * zoom, availableHeight, availableWidth * 656 / 300));
   merchantPhonePreview.style.height = `${height / zoom}px`;
   merchantPhonePreview.style.width = `${height * 300 / 656 / zoom}px`;
 }
