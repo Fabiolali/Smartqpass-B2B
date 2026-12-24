@@ -29,3 +29,8 @@ body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([ty
 body textarea:focus,
 body .multiline:focus-within,
 body .tag-selection:focus-within{border-color:#838383!important}
+
+/* Dashboard secondary copy: call guidance, statistics labels and ticket settings. */
+.dashboard-body .call-card>.secondary,
+.dashboard-body .stats p,
+.dashboard-body .queue-settings .setting-row p{color:#838383}
