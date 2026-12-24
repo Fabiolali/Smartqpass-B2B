@@ -15,3 +15,6 @@
 .switch{position:relative;background:#c4c4c4;transition:background-color 200ms ease}.switch::before{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform 200ms ease}.switch[aria-checked=true]{background:var(--primary)}.switch[aria-checked=true]::before{transform:translateX(20px)}@media(prefers-reduced-motion:reduce){.switch,.switch::before{transition:none}}
 
 @media(min-width:601px){.call-buttons button{height:82px;min-height:82px;padding:14px 8px;gap:4px}.call-buttons strong{line-height:29px}.call-buttons span{line-height:21px}}
+
+/* Brand frame: 8px bottom padding plus the nav 12px gap = 20px. */
+@media(min-width:601px){.sidebar .merchant-logo{width:56px;height:38px;padding:0 13px 8px;border-radius:0;background:transparent;display:flex;align-items:flex-start;justify-content:center;flex-shrink:0}.nav-brand-icon{display:block;flex:0 0 30px;width:30px;height:30px;background:#fff;mask:url('assets/logo_32x32.svg') center/contain no-repeat;-webkit-mask:url('assets/logo_32x32.svg') center/contain no-repeat}}
