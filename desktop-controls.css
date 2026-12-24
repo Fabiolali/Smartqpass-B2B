@@ -32,9 +32,11 @@ body .tag-selection:focus-within{border-color:#838383!important}
 
 /* Dashboard secondary copy: call guidance, statistics labels and ticket settings. */
 .dashboard-body .call-card>.secondary,
-.dashboard-body .stats p,
+
 .dashboard-body .queue-settings .setting-row p{color:#838383}
 
 /* Ticket setting title and description share typography across screen sizes. */
 .dashboard-body .queue-settings .setting-row h3{font-size:16px;line-height:24px;margin:0 0 4px}
 .dashboard-body .queue-settings .setting-row p{font-size:16px;line-height:24px}
+
+.dashboard-body .stats p{color:#575757}
