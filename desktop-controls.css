@@ -70,3 +70,6 @@ body #merchant-message,
 body #media-settings-message,
 body #settings-message,
 body #camera-message{color:#f16d72!important;font-size:14px!important}
+
+/* The forgot-password support prompt shares the form-message appearance. */
+body #form-message[data-kind="info"]{color:#f16d72!important;font-size:14px!important}
