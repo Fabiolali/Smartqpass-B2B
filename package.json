@@ -1,8 +1,8 @@
 {
   "name": "smartqpass-b2b",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "SmartQPass merchant frontend V2 handoff",
+  "description": "SmartQPass merchant frontend V3 development",
   "scripts": { "start": "node server.cjs", "check": "node scripts/check.cjs" },
   "engines": { "node": ">=22" }
 }

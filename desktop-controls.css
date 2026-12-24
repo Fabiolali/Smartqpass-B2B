@@ -1,0 +1,23 @@
+/* V3: desktop controls share a 44px outer height; mobile layouts stay independent. */
+@media screen and (min-width:601px){
+  body button:not(.call-buttons button){
+    box-sizing:border-box;
+    height:44px!important;
+    min-height:44px!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+  }
+  body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]){
+    box-sizing:border-box;
+    height:44px!important;
+    min-height:44px!important;
+    padding-top:0;
+    padding-bottom:0;
+  }
+  .password-wrap .eye-button{top:0}
+  .scan-button{height:44px;min-height:44px;padding-top:0;padding-bottom:0}
+  .multiline textarea{min-height:41px;padding-top:8.5px;padding-bottom:8.5px}
+  .multiline .character-count{padding-bottom:8.5px}
+  .switch::before{top:10px}
+  #remove-media{width:44px}
+}
