@@ -179,6 +179,13 @@ function fitMerchantPhonePreview() {
   const cardStyle = getComputedStyle(card);
   const zoom = 1.2;
   const availableWidth = card.clientWidth - parseFloat(cardStyle.paddingLeft) - parseFloat(cardStyle.paddingRight);
+  if (window.innerWidth <= 800) {
+    merchantPhonePreview.style.width = '300px';
+    merchantPhonePreview.style.height = '656px';
+    merchantPhonePreview.style.zoom = String(Math.min(1.2, availableWidth / 300));
+    return;
+  }
+  merchantPhonePreview.style.zoom = String(zoom);
   const documentTop = merchantPhonePreview.getBoundingClientRect().top + window.scrollY;
   const availableHeight = window.innerHeight - documentTop - parseFloat(cardStyle.paddingBottom) - 24;
   const height = Math.max(120, Math.min(656 * zoom, availableHeight, availableWidth * 656 / 300));

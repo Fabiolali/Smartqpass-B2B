@@ -111,6 +111,10 @@ function fitPhonePreview() {
   const card = $('.media-preview-card');
   const cardStyle = getComputedStyle(card);
   const availableWidth = card.clientWidth - parseFloat(cardStyle.paddingLeft) - parseFloat(cardStyle.paddingRight);
+  if (window.innerWidth <= 800) {
+    phonePreview.style.zoom = String(Math.min(1.2, availableWidth / 300));
+    return;
+  }
   const documentTop = phonePreview.getBoundingClientRect().top + window.scrollY;
   const availableHeight = window.innerHeight - documentTop - parseFloat(cardStyle.paddingBottom) - 24;
   phonePreview.style.zoom = String(Math.max(0.1, Math.min(1.2, availableWidth / 300, availableHeight / 656)));
