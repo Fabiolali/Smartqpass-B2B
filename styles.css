@@ -17,3 +17,7 @@ input::placeholder,textarea::placeholder{color:#B8B8B8;opacity:1}
 
 /* Login form group spacing, shared across screen sizes. */
 #login-form{gap:20px}
+
+/* Login title follows the main page heading scale. */
+.login-panel #login-title{font-size:32px;line-height:40px}
+@media(max-width:600px){.login-panel #login-title{font-size:28px;line-height:40px}}
