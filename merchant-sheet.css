@@ -24,3 +24,5 @@
 
 /* Scale the complete 300px mock, including typography, to 360px. */
 .merchant-sheet-preview{zoom:1.2;max-width:calc(100% / 1.2)}
+
+@media(min-width:601px){.merchant-content .introduction-card,.merchant-content .preview-card{padding-top:24px}}
